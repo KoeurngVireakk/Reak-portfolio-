@@ -1,10 +1,17 @@
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { journey } from "../../data/portfolio";
 import { revealSoftTransition, springSoft } from "../../lib/motion";
 import { canObserveViewport } from "../../lib/motionLifecycle";
 import { SectionHeading } from "../SectionHeading";
 import { Container } from "../layout/Container";
+const visibleJourney = [journey[0], journey[1], journey[3]];
 
 export function Journey() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -20,8 +27,11 @@ export function Journey() {
   const progress = useSpring(scrollYProgress, springSoft);
 
   useMotionValueEvent(progress, "change", (latest) => {
-    if (reduceMotion || journey.length === 0) return;
-    const index = Math.min(journey.length - 1, Math.floor(latest * journey.length));
+    if (reduceMotion || visibleJourney.length === 0) return;
+    const index = Math.min(
+      visibleJourney.length - 1,
+      Math.floor(latest * visibleJourney.length),
+    );
     if (index !== activeMilestoneRef.current) {
       activeMilestoneRef.current = index;
       setActiveMilestone(index);
@@ -37,9 +47,10 @@ export function Journey() {
     >
       <Container>
         <SectionHeading
-          eyebrow="Engineering journey"
-          title="Progression without invented experience."
-          description="A concise record of education, project depth, and the engineering direction I am actively developing."
+          number="04"
+          eyebrow="The ink scroll"
+          title="A path shaped by building."
+          description="Education, hands-on projects, and the next chapter. A learning journey still unfolding."
         />
 
         <div className="journey-track">
@@ -47,10 +58,14 @@ export function Journey() {
             <motion.i style={{ scaleY: reduceMotion ? 1 : progress }} />
           </span>
           <ol className="journey-list">
-            {journey.map((item, index) => {
+            {visibleJourney.map((item, index) => {
               const isCurrent = reduceMotion || activeMilestone === index;
               const isPassed = !reduceMotion && activeMilestone > index;
-              const statusClass = isCurrent ? "is-current" : isPassed ? "is-passed" : "is-upcoming";
+              const statusClass = isCurrent
+                ? "is-current"
+                : isPassed
+                  ? "is-passed"
+                  : "is-upcoming";
 
               return (
                 <motion.li
@@ -58,11 +73,16 @@ export function Journey() {
                   data-milestone={index}
                   initial={reduceMotion || !canObserve ? false : { x: -10 }}
                   key={item.title}
-                  transition={{ ...revealSoftTransition, delay: reduceMotion ? 0 : index * 0.05 }}
+                  transition={{
+                    ...revealSoftTransition,
+                    delay: reduceMotion ? 0 : index * 0.05,
+                  }}
                   viewport={{ once: true, amount: 0.55 }}
                   whileInView={canObserve ? { x: 0 } : undefined}
                 >
-                  <span className="journey-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="journey-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <time>{item.date}</time>
                   <div>
                     <h3>{item.title}</h3>

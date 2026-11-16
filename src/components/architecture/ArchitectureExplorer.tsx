@@ -16,53 +16,117 @@ export const architectureLayers: ArchitectureLayer[] = [
   {
     short: "UI",
     label: "Frontend Architecture",
-    detail: "Responsive interfaces, deterministic view states, and client-side performance.",
+    detail:
+      "Responsive interfaces, deterministic view states, and client-side performance.",
     role: "Client Presentation & Local State",
     boundary: "Untrusted Client Boundary",
-    evidence: ["React 19 / TypeScript", "Tailwind UI Systems", "Native View Transitions", "WCAG 2.2 AA Compliance"],
+    evidence: [
+      "React / TypeScript",
+      "Tailwind UI Systems",
+      "Native View Transitions",
+      "Accessible Interface Patterns",
+    ],
     demonstratedIn: [
-      { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
+      {
+        slug: "koupreng-einvitation",
+        name: "Koupreng E-Invitation",
+        shortName: "EI",
+      },
       { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM" },
     ],
   },
   {
     short: "API",
     label: "Service Architecture",
-    detail: "Stateless REST contracts, input validation pipelines, and business rule orchestration.",
+    detail:
+      "Stateless REST contracts, input validation pipelines, and business rule orchestration.",
     role: "Application Logic & Mediation",
     boundary: "Authenticated Service Boundary",
-    evidence: ["Spring Boot & ASP.NET Core", "REST Contract Validation", "Service Layer Isolation", "Idempotent Endpoints"],
+    evidence: [
+      "Spring Boot & ASP.NET Core",
+      "REST Contract Validation",
+      "Service Layer Isolation",
+      "Idempotent Endpoints",
+    ],
     demonstratedIn: [
-      { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
-      { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
-      { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
+      {
+        slug: "koupreng-einvitation",
+        name: "Koupreng E-Invitation",
+        shortName: "EI",
+      },
+      {
+        slug: "loan-management",
+        name: "Loan Management System",
+        shortName: "LM",
+      },
+      {
+        slug: "sale-management",
+        name: "Sale Management System",
+        shortName: "SM",
+      },
     ],
   },
   {
     short: "DATA",
     label: "Data Persistence",
-    detail: "Normalized relational schemas, ACID transactions, and deterministic migrations.",
+    detail:
+      "Normalized relational schemas, ACID transactions, and deterministic migrations.",
     role: "Persistent Truth & Query Engine",
-    boundary: "Encrypted Storage Tier",
-    evidence: ["MySQL & SQL Server", "ACID Transaction Isolation", "Flyway & EF Migrations", "Index Optimization"],
+    boundary: "Server-Owned Persistence",
+    evidence: [
+      "MySQL & SQL Server",
+      "ACID Transaction Isolation",
+      "Flyway & EF Migrations",
+      "Index Optimization",
+    ],
     demonstratedIn: [
-      { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
-      { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
-      { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
+      {
+        slug: "loan-management",
+        name: "Loan Management System",
+        shortName: "LM",
+      },
+      {
+        slug: "sale-management",
+        name: "Sale Management System",
+        shortName: "SM",
+      },
+      {
+        slug: "koupreng-einvitation",
+        name: "Koupreng E-Invitation",
+        shortName: "EI",
+      },
     ],
   },
   {
     short: "SEC",
     label: "Security & Trust",
-    detail: "Role-based access control, least-privilege tokens, and defensive authorization.",
+    detail:
+      "Role-based access control, least-privilege tokens, and defensive authorization.",
     role: "Enforcement & Audit Boundary",
-    boundary: "Zero-Trust Enforcement Layer",
-    evidence: ["Spring Security & ASP.NET Identity", "RBAC Policy Enforcement", "JWT Token Lifecycle", "Antiforgery & Rate Limiting"],
+    boundary: "Role & Ownership Enforcement",
+    evidence: [
+      "Spring Security & ASP.NET Identity",
+      "RBAC Policy Enforcement",
+      "JWT Token Lifecycle",
+      "Antiforgery & Rate Limiting",
+    ],
     demonstratedIn: [
-      { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
-      { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
+      {
+        slug: "loan-management",
+        name: "Loan Management System",
+        shortName: "LM",
+      },
+      {
+        slug: "sale-management",
+        name: "Sale Management System",
+        shortName: "SM",
+      },
       { slug: "krama", name: "KRAMA", shortName: "KR" },
-      { slug: "face-attendance-studio", name: "Face Attendance Studio", shortName: "FA" },
+      {
+        slug: "face-attendance-studio",
+        name: "Face Attendance Studio",
+        shortName: "FA",
+      },
     ],
   },
 ];
@@ -72,9 +136,15 @@ type ArchitectureExplorerProps = {
   onSelectLayer?: (index: number) => void;
 };
 
-export function ArchitectureExplorer({ activeIndex, onSelectLayer }: ArchitectureExplorerProps) {
+export function ArchitectureExplorer({
+  activeIndex,
+  onSelectLayer,
+}: ArchitectureExplorerProps) {
   const reduceMotion = useReducedMotion();
-  const safeIndex = Math.min(Math.max(0, activeIndex), architectureLayers.length - 1);
+  const safeIndex = Math.min(
+    Math.max(0, activeIndex),
+    architectureLayers.length - 1,
+  );
   const activeLayer = architectureLayers[safeIndex];
 
   const prevIndexRef = useRef(safeIndex);
@@ -107,12 +177,24 @@ export function ArchitectureExplorer({ activeIndex, onSelectLayer }: Architectur
       <div className="architecture-explorer-diagram">
         {/* Animated tracing connector track */}
         <div className="architecture-connector-track" aria-hidden="true">
-          <svg className="connector-svg" preserveAspectRatio="none" viewBox="0 0 24 280">
+          <svg
+            className="connector-svg"
+            preserveAspectRatio="none"
+            viewBox="0 0 24 280"
+          >
             {/* Base line */}
-            <line className="connector-base-line" x1="12" x2="12" y1="20" y2="260" />
+            <line
+              className="connector-base-line"
+              x1="12"
+              x2="12"
+              y1="20"
+              y2="260"
+            />
             {/* Active route trace line */}
             <motion.line
-              animate={reduceMotion ? { y2: targetY * 2.8 } : { y2: targetY * 2.8 }}
+              animate={
+                reduceMotion ? { y2: targetY * 2.8 } : { y2: targetY * 2.8 }
+              }
               className="connector-active-trace"
               initial={false}
               transition={reduceMotion ? { duration: 0 } : springSoft}
@@ -183,8 +265,13 @@ export function ArchitectureExplorer({ activeIndex, onSelectLayer }: Architectur
           </div>
 
           <div className="active-details-evidence">
-            <span className="evidence-title">Verified implementation evidence</span>
-            <ul aria-label={`${activeLayer.label} architectural evidence`} className="evidence-chips">
+            <span className="evidence-title">
+              Verified implementation evidence
+            </span>
+            <ul
+              aria-label={`${activeLayer.label} architectural evidence`}
+              className="evidence-chips"
+            >
               {activeLayer.evidence.map((item, idx) => (
                 <motion.li
                   animate={{ opacity: 1, y: 0 }}
@@ -205,12 +292,12 @@ export function ArchitectureExplorer({ activeIndex, onSelectLayer }: Architectur
 
           <div className="active-layer-status">
             <span className="layer-status-text">
-              Verified across {activeLayer.demonstratedIn.length} system implementations.
+              Verified across {activeLayer.demonstratedIn.length} system
+              implementations.
             </span>
           </div>
         </motion.div>
       </AnimatePresence>
-
     </div>
   );
 }

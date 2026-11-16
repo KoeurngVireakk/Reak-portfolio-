@@ -5,23 +5,29 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --font-sans: "Manrope Variable", "Segoe UI", sans-serif;
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --jade: #123e46;
+  --gold: #d6b36d;
+  --ink: #080d19;
+  --moon: #f3eee0;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --background: #020503;
-  --surface: #0a0d0b;
-  --surface-raised: #101512;
-  --surface-overlay: #141b18;
-  --card: #101512;
-  --chrome: #141b18;
-  --foreground: #eff3f1;
-  --muted: #a1a6a3;
-  --subtle: #737c77;
-  --border: #323a36;
-  --border-soft: #202723;
-  --primary: #7ac39e;
-  --primary-hover: #91d3b1;
-  --primary-foreground: #020403;
-  --accent: #77cdc2;
-  --focus: #95c9ff;
+  --background: #080d19;
+  --surface: #0e1726;
+  --surface-raised: #131f2e;
+  --surface-overlay: #182a36;
+  --card: #131f2e;
+  --chrome: #182a36;
+  --foreground: #f3eee0;
+  --muted: #aebac6;
+  --subtle: #93a4b5;
+  --border: #3a4958;
+  --border-soft: #253343;
+  --primary: #d6b36d;
+  --primary-hover: #e5c98f;
+  --primary-foreground: #080d19;
+  --accent: #74dfe4;
+  --focus: #91e8ed;
   --success: #73d083;
   --warning: #e1ad57;
   --danger: #ff968a;
@@ -52,26 +58,26 @@
 }
 
 html[data-theme="light"] {
-  background: #f6f5f0;
+  background: #f3eee0;
 }
 
 .site[data-theme="light"] {
-  --background: #f6f5f0;
-  --surface: #fdfcf9;
+  --background: #f3eee0;
+  --surface: #faf7ef;
   --surface-raised: #ffffff;
-  --surface-overlay: #f0eee7;
+  --surface-overlay: #e8e5d9;
   --card: #ffffff;
-  --chrome: #eae7df;
-  --foreground: #151a17;
-  --muted: #4e5953;
-  --subtle: #707b74;
-  --border: #cad1cc;
-  --border-soft: #dbe0dc;
-  --primary: #156543;
-  --primary-hover: #0f5236;
+  --chrome: #e6e4d9;
+  --foreground: #142b35;
+  --muted: #485b65;
+  --subtle: #536773;
+  --border: #b8c3bf;
+  --border-soft: #ced5ce;
+  --primary: #795616;
+  --primary-hover: #62400b;
   --primary-foreground: #ffffff;
-  --accent: #156963;
-  --focus: #145ea8;
+  --accent: #145962;
+  --focus: #12586d;
   --success: #156b45;
   --warning: #7c4f00;
   --danger: #a12b22;

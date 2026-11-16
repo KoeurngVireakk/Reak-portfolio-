@@ -1,287 +1,315 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+﻿import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Check,
+  Download,
+  Mail,
+  Menu,
+  Moon,
+  Pause,
+  Play,
+  Sparkles,
+  Sun,
+  UserRound,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { interactionMotion, motionTokens } from "../../lib/motion";
+import { useMotionPreferences } from "../../lib/MotionPreferences";
+import { usePWA } from "../../lib/PWA";
+import { motionTokens } from "../../lib/motion";
 
-const navItems = [
-  { id: "about", label: "About" },
-  { id: "capabilities", label: "Capabilities" },
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
-  { id: "contact", label: "Contact" },
+const items = [
+  { id: "projects", label: "Work", icon: BriefcaseBusiness },
+  { id: "about", label: "About", icon: UserRound },
+  { id: "capabilities", label: "Skills", icon: Sparkles },
+  { id: "journey", label: "Journey", icon: ArrowUpRight },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
-
-function navigateToSection(id: string, updateHistory = true) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function navigate(id: string, history = true) {
   const target = document.getElementById(id);
   if (!target) return;
-
   target.focus({ preventScroll: true });
   target.scrollIntoView({
-    behavior: reduceMotion ? "auto" : "smooth",
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
     block: "start",
   });
-
-  if (updateHistory && window.location.hash !== `#${id}`) {
-    const url = new URL(window.location.href);
+  if (history) {
+    const url = new URL(location.href);
     url.hash = id;
-    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    window.history.pushState(null, "", url.pathname + url.search + url.hash);
   }
 }
-
-type SiteHeaderProps = {
-  theme: "dark" | "light";
-  onToggleTheme: (origin?: { x: number; y: number }) => void;
-  activeSection?: string;
-};
-
 export function SiteHeader({
   theme,
   onToggleTheme,
-  activeSection: propActiveSection,
-}: SiteHeaderProps) {
-  const [internalActiveSection, setInternalActiveSection] = useState("home");
-  const activeSection = propActiveSection ?? internalActiveSection;
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const lastHashRef = useRef(window.location.hash);
-
-  useEffect(() => {
-    if (propActiveSection !== undefined) return;
-
-    const supportsIntersectionObserver = typeof globalThis.IntersectionObserver === "function";
-    if (!supportsIntersectionObserver) {
-      const hashSection = window.location.hash.slice(1);
-      if (["home", ...navItems.map((item) => item.id)].includes(hashSection)) {
-        setInternalActiveSection(hashSection);
-      }
-      return;
-    }
-
-    const sections = ["home", ...navItems.map((item) => item.id)]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target.id) setInternalActiveSection(visible.target.id);
-      },
-      { rootMargin: "-18% 0px -68% 0px", threshold: [0.01, 0.2, 0.45] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [propActiveSection]);
-
-  useEffect(() => {
-    function restoreSectionFromHistory() {
-      const nextHash = window.location.hash;
-      if (nextHash === lastHashRef.current) return;
-
-      lastHashRef.current = nextHash;
-      const id = nextHash.slice(1) || "home";
-      window.requestAnimationFrame(() => navigateToSection(id, false));
-    }
-
-    window.addEventListener("popstate", restoreSectionFromHistory);
-    const initialId = window.location.hash.slice(1);
-    const initialTarget = initialId ? document.getElementById(initialId) : null;
-    let restoreBehaviorFrame = 0;
-    const initialFrame = initialTarget
-      ? window.requestAnimationFrame(() => {
-          const root = document.documentElement;
-          const previousScrollBehavior = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-          initialTarget.focus({ preventScroll: true });
-          initialTarget.scrollIntoView({ behavior: "auto", block: "start" });
-          restoreBehaviorFrame = window.requestAnimationFrame(() => {
-            root.style.scrollBehavior = previousScrollBehavior;
-          });
-        })
-      : 0;
-
-    return () => {
-      if (initialFrame) window.cancelAnimationFrame(initialFrame);
-      if (restoreBehaviorFrame) window.cancelAnimationFrame(restoreBehaviorFrame);
-      window.removeEventListener("popstate", restoreSectionFromHistory);
-    };
-  }, []);
-
-  useEffect(() => {
-    const updateScrollState = () => setScrolled(window.scrollY > 24);
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
-
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && mobileOpen) {
-        setMobileOpen(false);
-        window.requestAnimationFrame(() => menuButtonRef.current?.focus());
-      }
-    }
-
-    function onResize() {
-      if (window.innerWidth > 900) setMobileOpen(false);
-    }
-
-    function onPointerDown(event: PointerEvent) {
-      if (mobileOpen && !headerRef.current?.contains(event.target as Node)) {
-        setMobileOpen(false);
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [mobileOpen]);
-
-  function handleNavigation(id: string) {
-    navigateToSection(id);
-    lastHashRef.current = `#${id}`;
-    setMobileOpen(false);
+  activeSection = "home",
+}: {
+  theme: "dark" | "light";
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
+  activeSection?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null),
+    menu = useRef<HTMLButtonElement>(null),
+    lastHash = useRef(location.hash);
+  const { paused, toggle } = useMotionPreferences();
+  const {
+    canInstall,
+    install,
+    installing,
+    installed,
+    iosInstall,
+    offlineReady,
+    offline,
+    updateReady,
+    updating,
+    update,
+  } = usePWA();
+  const reduce = useReducedMotion();
+  function go(id: string) {
+    navigate(id);
+    lastHash.current = "#" + id;
+    setOpen(false);
   }
-
+  useEffect(() => {
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }
+    function outside(event: PointerEvent) {
+      if (open && !header.current?.contains(event.target as Node))
+        setOpen(false);
+    }
+    window.addEventListener("keydown", escape);
+    window.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("keydown", escape);
+      window.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (open)
+      header.current
+        ?.querySelector<HTMLAnchorElement>(".nav-popover a")
+        ?.focus();
+  }, [open]);
+  useEffect(() => {
+    function restore() {
+      if (location.hash === lastHash.current) return;
+      lastHash.current = location.hash;
+      navigate(location.hash.slice(1) || "home", false);
+    }
+    window.addEventListener("popstate", restore);
+    const initial = location.hash.slice(1);
+    if (initial) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(initial);
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+    }
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
   return (
-    <header
-      className={`site-header ${scrolled ? "is-scrolled" : ""}`}
-      ref={headerRef}
-      style={{ viewTransitionName: "site-header" }}
-    >
-      <a
-        className="brand"
-        href="#home"
-        onClick={(event) => {
-          event.preventDefault();
-          handleNavigation("home");
-        }}
-      >
-        <span className="brand-mark" aria-hidden="true">KV</span>
-        <span className="brand-copy">
-          <strong>Koeurng Vireak</strong>
-          <small>Full-stack developer</small>
-        </span>
-      </a>
-
-      <nav className="desktop-nav" aria-label="Primary navigation">
-        {navItems.map((item) => {
-          const active = activeSection === item.id;
-          return (
+    <>
+      <header className="site-header refined-header" ref={header}>
+        <a
+          className="brand"
+          href="#home"
+          onClick={(event) => {
+            event.preventDefault();
+            go("home");
+          }}
+        >
+          <span className="brand-mark" aria-hidden="true">
+            KV
+          </span>
+          <span className="brand-copy">
+            <strong>
+              Vireak<span className="brand-period">.</span>
+            </strong>
+            <small>DEVELOPER / CAMBODIA</small>
+          </span>
+        </a>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {items.slice(0, 4).map((item) => (
             <a
-              href={`#${item.id}`}
               key={item.id}
-              aria-current={active ? "location" : undefined}
+              href={"#" + item.id}
+              aria-current={activeSection === item.id ? "location" : undefined}
               onClick={(event) => {
                 event.preventDefault();
-                handleNavigation(item.id);
+                go(item.id);
               }}
             >
               {item.label}
-              {active ? (
-                <motion.span
-                  className="nav-indicator"
-                  layoutId={reduceMotion ? undefined : "desktop-nav-indicator"}
-                />
-              ) : null}
             </a>
-          );
-        })}
-      </nav>
-
-      <div className="header-actions">
-        <motion.button
-          className="icon-button"
-          type="button"
-          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          onClick={(event) => {
-            const rect = event.currentTarget.getBoundingClientRect();
-            onToggleTheme({
-              x: rect.left + rect.width / 2,
-              y: rect.top + rect.height / 2,
-            });
-          }}
-          transition={motionTokens.spring}
-          whileTap={reduceMotion ? undefined : interactionMotion.iconPress}
-        >
-          <AnimatePresence initial={false} mode="wait">
-            <motion.span
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, rotate: 20 }}
-              initial={reduceMotion ? false : { opacity: 0, rotate: -20 }}
-              key={theme}
+          ))}
+        </nav>
+        <div className="header-actions">
+          <a
+            className="header-contact"
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              go("contact");
+            }}
+          >
+            Let’s talk <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <button
+            className="icon-button"
+            type="button"
+            aria-label={
+              theme === "dark"
+                ? "Switch to light theme"
+                : "Switch to dark theme"
+            }
+            onClick={(event) => {
+              const r = event.currentTarget.getBoundingClientRect();
+              onToggleTheme({
+                x: r.left + r.width / 2,
+                y: r.top + r.height / 2,
+              });
+            }}
+          >
+            {theme === "dark" ? (
+              <Sun size={17} aria-hidden="true" />
+            ) : (
+              <Moon size={17} aria-hidden="true" />
+            )}
+          </button>
+          <button
+            ref={menu}
+            type="button"
+            className="nav-menu-toggle"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="site-navigation-panel"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <Menu size={18} aria-hidden="true" />
+            )}
+            <span>Menu</span>
+          </button>
+        </div>
+        <AnimatePresence>
+          {open ? (
+            <motion.div
+              className="nav-popover"
+              id="site-navigation-panel"
+              initial={reduce ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -5 }}
               transition={motionTokens.quick}
             >
-              {theme === "dark" ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
-            </motion.span>
-          </AnimatePresence>
-        </motion.button>
-        <a
-          className="header-contact"
-          href="#contact"
-          onClick={(event) => {
-            event.preventDefault();
-            handleNavigation("contact");
-          }}
-        >
-          Contact <ArrowUpRight aria-hidden="true" size={15} />
-        </a>
-        <button
-          className="mobile-menu-button"
-          type="button"
-          aria-controls="mobile-navigation"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-          onClick={() => setMobileOpen((value) => !value)}
-          ref={menuButtonRef}
-        >
-          {mobileOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {mobileOpen ? (
-          <motion.nav
-            className="mobile-nav"
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-            transition={motionTokens.quick}
-          >
-            {navItems.map((item, index) => (
-              <motion.a
-                animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-                href={`#${item.id}`}
-                initial={reduceMotion ? false : { opacity: 0, x: -8 }}
-                key={item.id}
-                aria-current={activeSection === item.id ? "location" : undefined}
-                onClick={(event) => {
-                  event.preventDefault();
-                  handleNavigation(item.id);
-                }}
-                transition={{ ...motionTokens.quick, delay: index * 0.035 }}
-              >
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {item.label}
-              </motion.a>
-            ))}
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
-    </header>
+              <nav aria-label="Mobile navigation">
+                {items.map((item) => (
+                  <a
+                    key={item.id}
+                    href={"#" + item.id}
+                    aria-current={
+                      activeSection === item.id ? "location" : undefined
+                    }
+                    onClick={(event) => {
+                      event.preventDefault();
+                      go(item.id);
+                    }}
+                  >
+                    <item.icon size={16} aria-hidden="true" />
+                    {item.label}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+              <div className="nav-preferences">
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-pressed={paused}
+                  aria-label={
+                    paused ? "Resume ambient motion" : "Pause ambient motion"
+                  }
+                >
+                  {paused ? (
+                    <Play size={15} aria-hidden="true" />
+                  ) : (
+                    <Pause size={15} aria-hidden="true" />
+                  )}
+                  <span>{paused ? "Resume motion" : "Pause motion"}</span>
+                  <span className="preference-state">
+                    {paused ? "Off" : "On"}
+                  </span>
+                </button>
+                {canInstall ? (
+                  <button type="button" onClick={install} disabled={installing}>
+                    <Download size={15} aria-hidden="true" />
+                    <span>
+                      {installing ? "Installing…" : "Install portfolio"}
+                    </span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </button>
+                ) : null}
+                {updateReady && !offline ? (
+                  <button type="button" onClick={update} disabled={updating}>
+                    <Download size={15} aria-hidden="true" />
+                    <span>{updating ? "Updating…" : "Update portfolio"}</span>
+                  </button>
+                ) : null}
+              </div>
+              {iosInstall ? (
+                <details className="install-help">
+                  <summary>Add to Home Screen</summary>
+                  <p>
+                    In Safari, tap Share, then Add to Home Screen. Turn on Open
+                    as Web App if shown, then tap Add.
+                  </p>
+                </details>
+              ) : null}
+              <p>
+                {offlineReady ? (
+                  <>
+                    <Check size={12} aria-hidden="true" />{" "}
+                    {offline
+                      ? "Offline · saved for reading"
+                      : "Available offline"}
+                  </>
+                ) : installed ? (
+                  "Opened as an app"
+                ) : (
+                  "Your work, a tap away."
+                )}
+              </p>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </header>
+      <nav className="mobile-bottom-nav" aria-label="Quick navigation">
+        {items
+          .filter((item) => item.id !== "journey")
+          .map((item) => (
+            <a
+              key={item.id}
+              href={"#" + item.id}
+              aria-current={activeSection === item.id ? "location" : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                go(item.id);
+              }}
+            >
+              <item.icon size={18} aria-hidden="true" />
+              <span>{item.label}</span>
+            </a>
+          ))}
+      </nav>
+    </>
   );
 }

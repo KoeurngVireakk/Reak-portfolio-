@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { revealMask } from "../lib/motion";
+import { celestialMotion, revealMask } from "../lib/motion";
 import { canObserveViewport } from "../lib/motionLifecycle";
 
 type SectionHeadingProps = {
@@ -22,7 +22,10 @@ export function SectionHeading({
   const words = title.split(" ");
 
   return (
-    <div className={`section-heading ${className}`.trim()} data-slot="section-heading">
+    <div
+      className={`section-heading ${className}`.trim()}
+      data-slot="section-heading"
+    >
       <div className="section-heading-label">
         {number ? <span aria-hidden="true">{number}</span> : null}
         <span>{eyebrow}</span>
@@ -33,7 +36,9 @@ export function SectionHeading({
           initial={reduceMotion || !canObserve ? false : "hidden"}
           variants={{
             hidden: {},
-            visible: { transition: { staggerChildren: 0.035 } },
+            visible: {
+              transition: { staggerChildren: celestialMotion.stagger.word },
+            },
           }}
           viewport={{ once: true, amount: 0.3 }}
           whileInView={reduceMotion || !canObserve ? undefined : "visible"}

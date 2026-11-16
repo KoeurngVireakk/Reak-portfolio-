@@ -5,6 +5,14 @@ export const motionDurations = {
   spatial: 0.72,
 } as const;
 
+// One shared spatial grammar: distant scenery, content, and near interface chrome.
+export const celestialMotion = {
+  depth: { far: -36, content: 0, near: 20 },
+  pointer: { maximumX: 6, maximumY: 4 },
+  stagger: { word: 0.035, item: 0.055 },
+  ambientDuration: 12,
+} as const;
+
 export const motionEasings = {
   arrive: [0.16, 1, 0.3, 1],
   soft: [0.22, 1, 0.36, 1],
@@ -83,7 +91,11 @@ export const heroSceneReveal = {
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { duration: motionDurations.spatial, delay: 0.34, ease: motionEasings.arrive },
+    transition: {
+      duration: motionDurations.spatial,
+      delay: 0.34,
+      ease: motionEasings.arrive,
+    },
   },
 };
 

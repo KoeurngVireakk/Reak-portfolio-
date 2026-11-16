@@ -7,5 +7,7 @@
 @import "./styles/sections.css";
 @import "./styles/motion.css";
 @import "./styles/responsive.css";
+@import "./styles/celestial.css";
 @import "./styles/accessibility.css";
 @import "./styles/utilities.css";
+@import "./styles/mobile.css";

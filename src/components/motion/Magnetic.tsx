@@ -1,7 +1,13 @@
 import type { PointerEvent, ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { springMagnetic } from "../../lib/motion";
 import { useFinePointer } from "../../lib/pointer";
+import { useMotionPreferences } from "../../lib/MotionPreferences";
 
 type MagneticProps = {
   children: ReactNode;
@@ -9,8 +15,13 @@ type MagneticProps = {
   strength?: number;
 };
 
-export function Magnetic({ children, className = "", strength = 4 }: MagneticProps) {
+export function Magnetic({
+  children,
+  className = "",
+  strength = 4,
+}: MagneticProps) {
   const reduceMotion = useReducedMotion();
+  const { paused } = useMotionPreferences();
   const finePointer = useFinePointer();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -18,7 +29,7 @@ export function Magnetic({ children, className = "", strength = 4 }: MagneticPro
   const springY = useSpring(y, springMagnetic);
 
   function handlePointerMove(event: PointerEvent<HTMLSpanElement>) {
-    if (reduceMotion || !finePointer) return;
+    if (reduceMotion || paused || !finePointer) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     x.set(((event.clientX - bounds.left) / bounds.width - 0.5) * strength * 2);
     y.set(((event.clientY - bounds.top) / bounds.height - 0.5) * strength * 2);
@@ -34,7 +45,10 @@ export function Magnetic({ children, className = "", strength = 4 }: MagneticPro
       className={`magnetic ${className}`.trim()}
       onPointerLeave={reset}
       onPointerMove={handlePointerMove}
-      style={{ x: springX, y: springY }}
+      style={{
+        x: reduceMotion || paused ? 0 : springX,
+        y: reduceMotion || paused ? 0 : springY,
+      }}
     >
       {children}
     </motion.span>

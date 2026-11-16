@@ -1,8 +1,10 @@
 import avatarPhoto from "../components/photo/IMG_9318-fallback.jpg";
 import avatarPhotoWebp from "../components/photo/IMG_9318.webp";
 
-export type ProjectCategory = "Web" | "Backend" | "Mobile" | "AI/CV" | "Security";
-export type ProjectPresentation = "browser" | "phone-dashboard" | "desktop" | "dashboard" | "pos";
+export type ProjectCategory =
+  "Web" | "Backend" | "Mobile" | "AI/CV" | "Security";
+export type ProjectPresentation =
+  "browser" | "phone-dashboard" | "desktop" | "dashboard" | "pos";
 
 export type ProjectMediaAsset = {
   src: string;
@@ -85,19 +87,23 @@ export const languages = [
 export const workingPrinciples = [
   {
     title: "Responsible",
-    description: "Accountable execution across transactional integrity, business logic, and reliable states.",
+    description:
+      "Accountable execution across transactional integrity, business logic, and reliable states.",
   },
   {
     title: "Research-Driven",
-    description: "Methodical technical investigation before adopting patterns, packages, or architectural boundaries.",
+    description:
+      "Methodical technical investigation before adopting patterns, packages, or architectural boundaries.",
   },
   {
     title: "Collaborative",
-    description: "Clear communication, Git workflows, clean documentation, and respectful cross-team coordination.",
+    description:
+      "Clear communication, Git workflows, clean documentation, and respectful cross-team coordination.",
   },
   {
     title: "Independent Learning",
-    description: "Continuous hands-on self-study across modern ecosystems, official docs, and system diagnostics.",
+    description:
+      "Continuous hands-on self-study across modern ecosystems, official docs, and system diagnostics.",
   },
 ];
 
@@ -112,32 +118,42 @@ export const howIWork: HowIWorkStep[] = [
   {
     step: "01",
     title: "Understand & Scope",
-    summary: "Analyze user roles, workflow boundaries, and data models before writing implementation code.",
-    evidence: "Role boundaries, data flows, and explicit API contract expectations.",
+    summary:
+      "Analyze user roles, workflow boundaries, and data models before writing implementation code.",
+    evidence:
+      "Role boundaries, data flows, and explicit API contract expectations.",
   },
   {
     step: "02",
     title: "Design Architecture",
-    summary: "Structure clean service layers, relational data schemas, and role-based access rules.",
-    evidence: "Versioned migrations (Flyway/EF), schema normalization, and least-privilege tokens.",
+    summary:
+      "Structure clean service layers, relational data schemas, and role-based access rules.",
+    evidence:
+      "Versioned migrations (Flyway/EF), schema normalization, and least-privilege tokens.",
   },
   {
     step: "03",
     title: "Implement & Test",
-    summary: "Build typed components, isolated business logic, and automated test assertions.",
-    evidence: "Layered architecture, unit assertions, and practical integration checks.",
+    summary:
+      "Build typed components, isolated business logic, and automated test assertions.",
+    evidence:
+      "Layered architecture, unit assertions, and practical integration checks.",
   },
   {
     step: "04",
     title: "Secure & Harden",
-    summary: "Enforce input validation pipelines, session tokens, and local offline protections.",
-    evidence: "Parameterized queries, token validation, rate-limiting, and local biometric processing.",
+    summary:
+      "Enforce input validation pipelines, session tokens, and local offline protections.",
+    evidence:
+      "Parameterized queries, token validation, rate-limiting, and local biometric processing.",
   },
   {
     step: "05",
     title: "Verify & Deliver",
-    summary: "Validate builds in CI, run diagnostic scripts, and verify cross-device reliability.",
-    evidence: "GitHub Actions CI checks, cross-device verification, and environment doctor scripts.",
+    summary:
+      "Validate builds in CI, run diagnostic scripts, and verify cross-device reliability.",
+    evidence:
+      "GitHub Actions CI checks, cross-device verification, and environment doctor scripts.",
   },
 ];
 
@@ -155,7 +171,8 @@ export const itFoundations: ITFoundationDomain[] = [
   {
     domain: "NETWORK",
     title: "LAN & Networking Fundamentals",
-    description: "Network topography, IP addressing, and connectivity diagnostics.",
+    description:
+      "Network topography, IP addressing, and connectivity diagnostics.",
     evidenceType: "Academic Lab",
     evidenceContext: "BBU IT Networking Curriculum & Hardware Labs",
     evidenceNotes: [
@@ -174,7 +191,8 @@ export const itFoundations: ITFoundationDomain[] = [
   {
     domain: "SYSTEMS",
     title: "Operating Systems & Administration",
-    description: "Workstation and server environments across Windows and Linux platforms.",
+    description:
+      "Workstation and server environments across Windows and Linux platforms.",
     evidenceType: "System Lab",
     evidenceContext: "BBU Systems Laboratory & Personal Practice Environments",
     evidenceNotes: [
@@ -193,7 +211,8 @@ export const itFoundations: ITFoundationDomain[] = [
   {
     domain: "SUPPORT",
     title: "Hardware, Peripherals & Workplace IT",
-    description: "Component assembly, peripheral integration, and user support diagnostics.",
+    description:
+      "Component assembly, peripheral integration, and user support diagnostics.",
     evidenceType: "Practical Practice",
     evidenceContext: "Hands-on Technical Practice & Workstation Maintenance",
     evidenceNotes: [
@@ -222,7 +241,7 @@ export const profile = {
   github: "https://github.com/KoeurngVireakk",
   avatar: avatarPhoto,
   avatarWebp: avatarPhotoWebp,
-  resumeUrl: undefined as string | undefined, // Safe: only activated when verified public file exists
+  resumeUrl: undefined as string | undefined, // No verified public-safe resume is available.
 };
 
 export const facts = [
@@ -232,11 +251,37 @@ export const facts = [
   { label: "Location", value: "Battambang, Cambodia" },
 ];
 
+export const heroChapters = [
+  {
+    name: "Origins",
+    title: "Building from Battambang.",
+    description:
+      "An IT student’s curiosity, rooted in Cambodia and open to the world.",
+  },
+  {
+    name: "Craft",
+    title: "Imagination, made dependable.",
+    description:
+      "Thoughtful interfaces. Clear boundaries. Systems built with care.",
+  },
+  {
+    name: "Next",
+    title: "The next chapter is open.",
+    description:
+      "Ready to learn, contribute, and build alongside a thoughtful engineering team.",
+  },
+];
+
 export type FocusArea = {
   title: string;
   description: string;
   technologies: string[];
-  demonstratedProjects: Array<{ slug: string; name: string; shortName: string; role: string }>;
+  demonstratedProjects: Array<{
+    slug: string;
+    name: string;
+    shortName: string;
+    role: string;
+  }>;
 };
 
 export const focusAreas: FocusArea[] = [
@@ -244,44 +289,131 @@ export const focusAreas: FocusArea[] = [
     title: "Frontend Engineering",
     description:
       "Responsive product interfaces with React, TypeScript, Tailwind CSS, Razor and Thymeleaf views, and practical UX flows.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "JavaScript", "HTML/CSS"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "JavaScript",
+      "HTML/CSS",
+    ],
     demonstratedProjects: [
-      { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI", role: "Full-Stack RSVP & Guest Client" },
-      { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM", role: "PWA Customer Catalog & Admin UI" },
+      {
+        slug: "koupreng-einvitation",
+        name: "Koupreng E-Invitation",
+        shortName: "EI",
+        role: "Full-Stack RSVP & Guest Client",
+      },
+      {
+        slug: "e-menu-saas",
+        name: "E-Menu SaaS",
+        shortName: "EM",
+        role: "PWA Customer Catalog & Admin UI",
+      },
     ],
   },
   {
     title: "Backend & Data",
     description:
       "REST APIs, authentication, authorization, transactions, relational data modeling, migrations, and server-side business rules.",
-    technologies: ["Spring Boot", "Laravel", "ASP.NET Core", "MySQL", "SQL Server", "Firebase"],
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "Laravel",
+      "ASP.NET Core",
+      "MySQL",
+      "SQL Server",
+    ],
     demonstratedProjects: [
-      { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI", role: "Spring Boot REST Services & MySQL" },
-      { slug: "loan-management", name: "Loan Management System", shortName: "LM", role: "Transactional Services & Flyway" },
-      { slug: "sale-management", name: "Sale Management System", shortName: "SM", role: "EF Core ORM & Negative-Stock Rules" },
-      { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM", role: "Laravel REST API & Schema Design" },
+      {
+        slug: "koupreng-einvitation",
+        name: "Koupreng E-Invitation",
+        shortName: "EI",
+        role: "Spring Boot REST Services & MySQL",
+      },
+      {
+        slug: "loan-management",
+        name: "Loan Management System",
+        shortName: "LM",
+        role: "Transactional Services & Flyway",
+      },
+      {
+        slug: "sale-management",
+        name: "Sale Management System",
+        shortName: "SM",
+        role: "EF Core ORM & Negative-Stock Rules",
+      },
+      {
+        slug: "e-menu-saas",
+        name: "E-Menu SaaS",
+        shortName: "EM",
+        role: "Laravel REST API & Schema Design",
+      },
     ],
   },
   {
     title: "Mobile & Applied AI",
     description:
       "Flutter applications and local computer-vision workflows using InsightFace, OpenCV, ONNX Runtime, and camera integrations.",
-    technologies: ["Flutter", "Dart", "Python", "PySide6", "InsightFace", "OpenCV"],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Python",
+      "PySide6",
+      "InsightFace",
+      "OpenCV",
+    ],
     demonstratedProjects: [
-      { slug: "krama", name: "KRAMA", shortName: "KR", role: "Flutter Client & Cloud Functions" },
-      { slug: "face-attendance-studio", name: "Face Attendance Studio", shortName: "FA", role: "PySide6 & Local ONNX Inference" },
+      {
+        slug: "krama",
+        name: "KRAMA",
+        shortName: "KR",
+        role: "Flutter Client & Cloud Functions",
+      },
+      {
+        slug: "face-attendance-studio",
+        name: "Face Attendance Studio",
+        shortName: "FA",
+        role: "PySide6 & Local ONNX Inference",
+      },
     ],
   },
   {
     title: "Security & Delivery",
     description:
       "Secure-by-design application work including role-based access control, secret handling, CI/CD, Docker, Cloudflare, and testing.",
-    technologies: ["Spring Security", "ASP.NET Identity", "GitHub Actions", "Docker", "Cloudflare", "Kali Linux"],
+    technologies: [
+      "Spring Security",
+      "ASP.NET Identity",
+      "GitHub Actions",
+      "Docker",
+      "Cloudflare",
+      "Kali Linux",
+    ],
     demonstratedProjects: [
-      { slug: "loan-management", name: "Loan Management System", shortName: "LM", role: "Spring Security RBAC & CSRF Protection" },
-      { slug: "sale-management", name: "Sale Management System", shortName: "SM", role: "ASP.NET Identity & Antiforgery Tokens" },
-      { slug: "krama", name: "KRAMA", shortName: "KR", role: "Deny-by-Default Firestore Security Rules" },
-      { slug: "face-attendance-studio", name: "Face Attendance Studio", shortName: "FA", role: "Zero-Cloud Local Biometric Processing" },
+      {
+        slug: "loan-management",
+        name: "Loan Management System",
+        shortName: "LM",
+        role: "Spring Security RBAC & CSRF Protection",
+      },
+      {
+        slug: "sale-management",
+        name: "Sale Management System",
+        shortName: "SM",
+        role: "ASP.NET Identity & Antiforgery Tokens",
+      },
+      {
+        slug: "krama",
+        name: "KRAMA",
+        shortName: "KR",
+        role: "Deny-by-Default Firestore Security Rules",
+      },
+      {
+        slug: "face-attendance-studio",
+        name: "Face Attendance Studio",
+        shortName: "FA",
+        role: "Zero-Cloud Local Biometric Processing",
+      },
     ],
   },
 ];
@@ -294,6 +426,7 @@ export const technologyRail = [
   "Laravel",
   "ASP.NET Core",
   "Flutter",
+  "Dart",
   "Firebase",
   "MySQL",
   "SQL Server",
@@ -303,495 +436,760 @@ export const technologyRail = [
   "GitHub Actions",
 ];
 
-export const technologyProjectMap: Record<string, Array<{ slug: string; name: string; shortName: string }>> = {
+export const technologyProjectMap: Record<
+  string,
+  Array<{ slug: string; name: string; shortName: string }>
+> = {
   React: [
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
     { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM" },
   ],
   TypeScript: [
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
     { slug: "krama", name: "KRAMA", shortName: "KR" },
   ],
   "Spring Boot": [
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
-    { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
+    {
+      slug: "loan-management",
+      name: "Loan Management System",
+      shortName: "LM",
+    },
   ],
   Java: [
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
-    { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
+    {
+      slug: "loan-management",
+      name: "Loan Management System",
+      shortName: "LM",
+    },
+  ],
+  Dart: [
+    { slug: "luna-cafe", name: "Luna Cafe", shortName: "LC" },
+    { slug: "krama", name: "KRAMA", shortName: "KR" },
   ],
   Laravel: [
+    { slug: "luna-cafe", name: "Luna Cafe", shortName: "LC" },
     { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM" },
   ],
   "ASP.NET Core": [
-    { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
+    {
+      slug: "sale-management",
+      name: "Sale Management System",
+      shortName: "SM",
+    },
   ],
   Flutter: [
+    { slug: "luna-cafe", name: "Luna Cafe", shortName: "LC" },
     { slug: "krama", name: "KRAMA", shortName: "KR" },
   ],
-  Firebase: [
-    { slug: "krama", name: "KRAMA", shortName: "KR" },
-  ],
+  Firebase: [{ slug: "krama", name: "KRAMA", shortName: "KR" }],
   MySQL: [
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
-    { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
+    {
+      slug: "loan-management",
+      name: "Loan Management System",
+      shortName: "LM",
+    },
     { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM" },
   ],
   "SQL Server": [
-    { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
+    {
+      slug: "sale-management",
+      name: "Sale Management System",
+      shortName: "SM",
+    },
   ],
   Python: [
-    { slug: "face-attendance-studio", name: "Face Attendance Studio", shortName: "FA" },
+    {
+      slug: "face-attendance-studio",
+      name: "Face Attendance Studio",
+      shortName: "FA",
+    },
   ],
   Docker: [
-    { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
-    { slug: "koupreng-einvitation", name: "Koupreng E-Invitation", shortName: "EI" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
   ],
   Cloudflare: [
-    { slug: "e-menu-saas", name: "E-Menu SaaS", shortName: "EM" },
+    {
+      slug: "koupreng-einvitation",
+      name: "Koupreng E-Invitation",
+      shortName: "EI",
+    },
   ],
   "GitHub Actions": [
-    { slug: "sale-management", name: "Sale Management System", shortName: "SM" },
-    { slug: "loan-management", name: "Loan Management System", shortName: "LM" },
+    {
+      slug: "sale-management",
+      name: "Sale Management System",
+      shortName: "SM",
+    },
+    {
+      slug: "loan-management",
+      name: "Loan Management System",
+      shortName: "LM",
+    },
   ],
 };
 
 export const projects: Project[] = [
   {
-    slug: "koupreng-einvitation",
-    name: "Koupreng E-Invitation",
-    shortName: "EI",
-    tagline: "Full-stack Khmer wedding invitation platform",
+    slug: "luna-cafe",
+    name: "Luna Cafe",
+    shortName: "LC",
+    tagline: "A considered café commerce experience",
     description:
-      "A team-built e-invitation system connecting invitation publishing, guest responses, QR check-in, seating, gifts, and reporting.",
-    role: "Team project · full-stack contribution",
+      "A Flutter phone and tablet POS with a Laravel API, configurable drink modifiers, bilingual Khmer/English interfaces, and server-quoted USD/KHR cash settlement.",
+    role: "Personal project · mobile and backend engineering",
     problem:
-      "Wedding hosts need one connected workflow for publishing invitations, managing guests, collecting RSVPs, and checking people in on the day.",
+      "A café checkout must keep custom drinks, cash in two currencies, pricing policies, and ingredient stock consistent under concurrent operations.",
     solution:
-      "Separate user and admin experiences connect the invitation lifecycle from creation through guest response and event operations.",
-    architecture: "React client · Spring Boot services · MySQL · JWT authentication",
-    categories: ["Web", "Backend", "Security"],
-    stack: ["React", "TypeScript", "Spring Boot", "MySQL", "JWT", "Playwright"],
+      "Keep interaction in Flutter and financial authority in Laravel. Server quotes bind the order, actor, rate version, original tender and returned change before settlement.",
+    architecture: "Flutter / Dart → Laravel REST API → MySQL transactions",
+    categories: ["Mobile", "Backend", "Security"],
+    stack: ["Flutter", "Dart", "Laravel", "MySQL", "REST API"],
     highlights: [
-      "Core create → publish → guest → RSVP flow is integrated",
-      "QR wedding check-in and seating workflows are connected",
-      "Permissions, payment correctness, and production hardening remain explicit current work",
+      "Configurable sizes, sweetness, milk and add-ons",
+      "USD accounting with original USD/KHR tender evidence",
+      "Khmer/English localization and recipe-based stock consumption",
     ],
-    security: "JWT authentication with permission and production-hardening work tracked as part of readiness.",
-    testing: "Unit, backend, Playwright, build, and static-analysis foundations.",
-    status: "Production-readiness phase",
-    presentation: "browser",
-    accent: "#d7ba77",
+    security:
+      "Cashier, manager and admin boundaries; actor-scoped idempotency and object-level authorization.",
+    testing:
+      "Repository reports Flutter unit/widget, Laravel feature/unit, and MySQL concurrency checks; not rerun for this portfolio.",
+    status: "Implemented · device acceptance remains",
+    presentation: "phone-dashboard",
+    accent: "#d6b36d",
     featured: true,
+    repositoryLabel: "Private source · case study available",
+    media: {
+      kind: "mobile",
+      assets: [
+        {
+          src: "/images/projects/luna-cafe-pos.webp",
+          alt: "Actual Luna Cafe Android emulator POS catalog with café drinks and Khmer navigation",
+        },
+      ],
+    },
     architectureTiers: [
       {
-        tier: "Presentation Tier",
-        technology: "React 19 & TypeScript",
-        detail: "Interactive guest RSVP portal, dynamic invitation customizer, and host event management console.",
+        tier: "Client",
+        technology: "Flutter & Dart",
+        detail:
+          "Feature-first presentation, domain and data boundaries, with adaptive phone/tablet layouts and ARB localization.",
       },
       {
-        tier: "Service Tier",
-        technology: "Spring Boot REST Services",
-        detail: "Stateless API endpoints, JWT authentication filter, guest state transitions, and check-in validation.",
+        tier: "Authority",
+        technology: "Laravel REST API",
+        detail:
+          "Re-evaluates catalog prices and approved policies, issues expiring cash quotes, and authorizes staff actions.",
       },
       {
-        tier: "Persistence Tier",
-        technology: "MySQL Relational Database",
-        detail: "Transactional storage for guest records, seating assignments, RSVP tallies, and event configurations.",
+        tier: "Persistence",
+        technology: "MySQL InnoDB",
+        detail:
+          "Atomically persists accepted payment evidence and recipe stock consumption; locks conflicting inventory writes.",
       },
     ],
     decisions: [
       {
-        title: "Decoupled Guest Portal from Host Console",
+        title: "Server-authoritative pricing",
         reason:
-          "Separates high-volume public RSVP requests from administrative invitation publishing, keeping the guest payload lean and eliminating accidental exposure of host controls.",
+          "Client previews are non-binding. The API recalculates prices and approved discounts before accepting the order.",
       },
       {
-        title: "Cryptographically Signed QR Event Passes",
+        title: "Exact currency arithmetic",
         reason:
-          "Encodes a signed verification token inside the guest QR code to prevent duplicate attendance logging and ticket forgery during on-site event check-in.",
+          "Integer cents and rational exchange rates retain original tender, actual returned change and rounding evidence.",
+      },
+      {
+        title: "Explicit delivery boundaries",
+        reason:
+          "Checkout requires a reachable API. Receipt preview is implemented; offline checkout, physical printing, iOS and real provider settlement are not established.",
       },
     ],
     securityDetails: [
-      "Stateless JWT authentication with distinct claims for event hosts and guests.",
-      "Strict CORS rules and server-side request sanitization on all guest response routes.",
-      "Rate limiting on public RSVP submission endpoints to safeguard database write transactions.",
+      "Role and object-level authorization isolate cashier, manager and admin operations.",
+      "Actor-scoped idempotency keys protect replayed payment intent.",
+      "Expired or changed FX quotes require refresh and cashier reconfirmation.",
     ],
     testingDetails: [
-      "Spring Boot backend unit tests validating guest status transitions and seating constraints.",
-      "Playwright end-to-end test suite testing create → publish → guest response → QR check-in flows.",
-      "Static analysis and automated build checks in team repository workflow.",
+      "The repository completion report records Flutter analysis, unit/widget tests and Android emulator checks.",
+      "Laravel tests separate SQLite checks from MySQL-specific concurrency verification.",
+      "These are repository-reported results; this portfolio task did not rerun application suites or verify production readiness.",
     ],
     challenges: [
-      "Handling concurrent guest responses during invitation drops without race conditions on limited table allocations.",
+      "Keeping original-currency tender, accounting value, change and ingredient stock consistent during settlement.",
     ],
     lessons: [
-      "Establishing strict API contracts early significantly accelerates frontend and backend team coordination.",
+      "Financial previews need a clear authority boundary and explicit reconfirmation when facts change.",
+    ],
+  },
+  {
+    slug: "koupreng-einvitation",
+    name: "Koupreng E-Invitation",
+    shortName: "EI",
+    tagline: "A connected Khmer celebration platform",
+    description:
+      "A team-built invitation system connecting host publishing, public invitations, guest responses, check-in and event operations.",
+    role: "Team project · full-stack contribution",
+    problem:
+      "Hosts need connected invitation and guest workflows while public presentation remains separate from administrative authority.",
+    solution:
+      "Independent React user/admin applications share a Spring Boot modular monolith, explicit API contracts and MySQL business state.",
+    architecture: "React & TypeScript → Spring Boot modular monolith → MySQL",
+    categories: ["Web", "Backend", "Security"],
+    stack: ["React", "TypeScript", "Spring Boot", "MySQL", "JWT", "Playwright"],
+    highlights: [
+      "Separate user and admin applications",
+      "Ownership-aware invitation and guest boundaries",
+      "Versioned migrations and generated API contract review",
+    ],
+    security:
+      "Backend-verified identity and ownership; administrative authority stays on the server.",
+    testing:
+      "Architecture documentation describes executable boundary rules, API contract checks and integration tests.",
+    status: "Integrated · external release gates remain",
+    presentation: "browser",
+    accent: "#c8b6df",
+    featured: true,
+    repository: "https://github.com/Ny-Panha/Koupreng-invitation_project",
+    media: {
+      kind: "desktop",
+      assets: [
+        {
+          src: "/images/projects/koupreng-marketing.webp",
+          alt: "Actual Koupreng Khmer marketing page captured from the local application",
+        },
+      ],
+    },
+    architectureTiers: [
+      {
+        tier: "Experience",
+        technology: "React & TypeScript",
+        detail:
+          "Independent user/host and admin applications with separate routes and builds.",
+      },
+      {
+        tier: "Business authority",
+        technology: "Spring Boot",
+        detail:
+          "Domain modules own authorization, transaction boundaries and provider adapters.",
+      },
+      {
+        tier: "Durable state",
+        technology: "MySQL & Flyway",
+        detail:
+          "Append-only schema migrations; public guest responses use dedicated safe DTOs.",
+      },
+    ],
+    decisions: [
+      {
+        title: "One authoritative backend",
+        reason:
+          "Frontend views and provider integrations never own trusted payment, pricing or permission state.",
+      },
+      {
+        title: "Reviewable API contracts",
+        reason:
+          "Runtime OpenAPI output is compared against a generated, checked-in contract artifact.",
+      },
+    ],
+    securityDetails: [
+      "Signed JWT validation includes issuer, expiry and active-user state.",
+      "Invitation children use ownership-aware lookups; public reads apply publication/privacy checks.",
+      "External release gates remain; no live financial-readiness claim is made.",
+    ],
+    testingDetails: [
+      "Architecture documentation specifies executable controller/module boundary rules.",
+      "Integration tests cover authentication and conditional CSRF paths.",
+      "Repository suites were inspected as evidence, not executed during this redesign.",
+    ],
+    challenges: [
+      "Coordinating public guest experiences with host and administrator operations.",
+    ],
+    lessons: [
+      "Explicit contracts help a team evolve independently without moving authority into the browser.",
     ],
   },
   {
     slug: "krama",
     name: "KRAMA",
     shortName: "KR",
-    tagline: "Connected Cambodian fashion demo ecosystem",
+    tagline: "Cambodian culture, connected through commerce",
     description:
-      "A final-year Flutter and Firebase portfolio system connecting customers, admins, artisans, vendors, and creators through traceable commerce workflows.",
+      "A university Flutter/Firebase demo connecting customers, admins, artisan/vendors and creators through a traceable fashion journey.",
     role: "Final-year portfolio · application architecture and implementation",
     problem:
-      "A multi-role marketplace needs consistent order, stock, payment-state, loyalty, and commission rules across several actor experiences.",
+      "Multiple actor experiences must agree on orders, stock, loyalty and commission state without trusting client calculations.",
     solution:
-      "A feature-first Flutter application delegates sensitive mutations to server-authoritative Cloud Functions and isolates actors by role.",
-    architecture: "Flutter feature layers · Firebase · Cloud Functions · Riverpod",
+      "Callable Cloud Functions own sensitive mutations, Firestore streams connect the UI, and emulator-backed workflows keep the demo reproducible.",
+    architecture: "Flutter & Riverpod → TypeScript Cloud Functions → Firestore",
     categories: ["Mobile", "Backend", "Security"],
-    stack: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Riverpod", "TypeScript"],
-    highlights: [
-      "Presentation, application, domain, and data boundaries",
-      "Protected order, stock, payment-state, loyalty, and commission mutations",
-      "Role claims and deny-by-default data access",
+    stack: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Cloud Functions",
+      "Riverpod",
+      "TypeScript",
     ],
-    security: "Deny-by-default Firestore rules, role claims, and server-authoritative business mutations.",
-    testing: "Flutter, Functions, Firestore and Storage rules, plus emulator integration tests.",
-    status: "University demo · private repository",
+    highlights: [
+      "Feature-first presentation/application/domain/data layers",
+      "Transactional stock and server-calculated integer totals",
+      "Explicit demo payments; no real money or payout processing",
+    ],
+    security:
+      "Deny-by-default data rules and backend role/ownership checks guard sensitive writes.",
+    testing:
+      "Repository reports Flutter, Functions, rules and emulator integration checks; not rerun here.",
+    status: "University demo · simulated payments",
     presentation: "phone-dashboard",
-    accent: "#a85245",
-    repositoryLabel: "Private repository",
+    accent: "#b7c7a4",
     featured: true,
+    repositoryLabel: "Private source · university case study",
     architectureTiers: [
       {
-        tier: "Client Architecture",
+        tier: "Client",
         technology: "Flutter & Riverpod",
-        detail: "Feature-first mobile architecture separated into presentation, application, domain, and data layers.",
+        detail:
+          "Presentation → application → domain → data; domain models avoid Flutter/Firebase dependencies.",
       },
       {
-        tier: "Authoritative Mediation",
-        technology: "Firebase Cloud Functions (TypeScript)",
-        detail: "Server-side functions enforcing stock decrements, commission calculations, and order state mutations.",
+        tier: "Trusted mutations",
+        technology: "TypeScript Cloud Functions",
+        detail:
+          "Re-read product prices, roles and stock before changing orders, inventory, loyalty or demo payment state.",
       },
       {
-        tier: "Data & Security Rules",
-        technology: "Cloud Firestore & Storage",
-        detail: "Deny-by-default security rules validating document structures and role-based custom claims.",
+        tier: "Data",
+        technology: "Cloud Firestore",
+        detail:
+          "Transactions and deny-by-default rules separate customer, admin, artisan/vendor and creator data.",
       },
     ],
     decisions: [
       {
-        title: "Server-Authoritative Mutations in Cloud Functions",
+        title: "Make simulation unmistakable",
         reason:
-          "Client devices cannot be trusted with inventory decrements, artisan commission payouts, or order finalization; all critical mutations execute in verified server runtimes.",
+          "KHQR is a non-bank demo and cannot receive money. The system is a local university demonstration.",
       },
       {
-        title: "Deny-by-Default Firestore Security Rules",
+        title: "Keep sensitive writes server-side",
         reason:
-          "Guarantees that actors (customers, artisans, vendors, admins) can only query their authorized document subtrees through explicit role claim validations.",
+          "Client totals, loyalty awards and inventory mutations cannot act as business authority.",
       },
     ],
     securityDetails: [
-      "Custom Auth claims isolating 4 distinct actor roles (Customer, Artisan, Vendor, Admin).",
-      "Deny-by-default Firestore rules with strict schema field validations on every write.",
-      "Sensitive operational logic isolated inside Cloud Functions rather than executed on client devices.",
+      "Four actor experiences: customer, admin, artisan/vendor and creator.",
+      "Direct client order, inventory, loyalty and payment mutations are blocked.",
+      "Cloud deployment, professional review and real payment/payout integration remain separate work.",
     ],
     testingDetails: [
-      "Flutter widget and domain unit tests validating Riverpod state transitions.",
-      "Firebase Local Emulator Suite testing Firestore security rules against unauthorized cross-role access.",
-      "Automated verification scripts for Cloud Functions deployment artifact integrity.",
+      "README reports Flutter and Functions suites, Firestore/Storage rules and callable emulator integration tests.",
+      "Local demo verification is distinct from cloud production acceptance.",
     ],
     challenges: [
-      "Enforcing role separation and data integrity across multi-actor marketplace workflows in a serverless environment.",
+      "Connecting multiple actor journeys while retaining consistent stock and audit history.",
     ],
     lessons: [
-      "Emulator-driven security rules testing catches permission bypass vulnerabilities before deploying to production.",
+      "A convincing portfolio demo must communicate financial simulation at every relevant boundary.",
     ],
   },
   {
     slug: "face-attendance-studio",
     name: "Face Attendance Studio",
     shortName: "FA",
-    tagline: "Local-first face-recognition attendance desktop app",
+    tagline: "Computer vision with a local-first boundary",
     description:
-      "A Windows desktop attendance system with enrollment, live recognition, check-in and check-out, schedules, audit history, and reports.",
+      "A Windows desktop application for member enrollment, explicit check-in/check-out, schedules, attendance corrections and reports.",
     role: "Personal project · desktop and computer-vision engineering",
     problem:
-      "Schools and small organizations need practical attendance workflows without sending biometric recognition to a cloud service.",
+      "Attendance workflows need usable camera setup and local biometric processing with informed consent.",
     solution:
-      "Local biometric processing connects member enrollment, recognition, attendance policy, schedules, and reporting in one desktop application.",
-    architecture: "PySide6 desktop UI · InsightFace and OpenCV · ONNX Runtime · SQLite",
+      "PySide6 coordinates a pretrained InsightFace model, OpenCV capture, ONNX Runtime inference and local SQLite attendance records.",
+    architecture: "PySide6 → InsightFace / OpenCV / ONNX Runtime → SQLite",
     categories: ["AI/CV", "Security"],
-    stack: ["Python", "PySide6", "InsightFace", "OpenCV", "ONNX Runtime", "SQLite"],
-    highlights: [
-      "Explicit check-in and check-out with schedule and policy handling",
-      "CPU-first setup with optional verified NVIDIA GPU acceleration",
-      "Demo mode, doctor scripts, and privacy guidance",
+    stack: [
+      "Python",
+      "PySide6",
+      "InsightFace",
+      "OpenCV",
+      "ONNX Runtime",
+      "SQLite",
     ],
-    security: "Biometric recognition stays local; the project includes privacy guidance and local storage.",
-    testing: "Doctor scripts, setup checks, demo mode, and automated tests are included.",
-    status: "Public repository",
+    highlights: [
+      "Explicit check-in and check-out with schedule policies",
+      "CPU-first runtime and optional verified GPU fallback",
+      "Isolated fictional demo data and camera-free preflight",
+    ],
+    security:
+      "Biometric data stays local by default; consent and access controls remain operational requirements.",
+    testing:
+      "Setup/doctor scripts, project verification and pytest commands are documented.",
+    status: "Academic / local desktop application",
     presentation: "desktop",
-    accent: "#67d5c5",
-    repository: "https://github.com/KoeurngVireakk/face_attendance_recognition",
+    accent: "#74dfe4",
     featured: true,
+    repository: "https://github.com/KoeurngVireakk/face_attendance_recognition",
     architectureTiers: [
       {
-        tier: "Desktop Presentation Tier",
-        technology: "PySide6 (Qt for Python)",
-        detail: "Hardware-accelerated desktop UI with live camera viewfinder, enrollment wizard, and attendance reporting.",
+        tier: "Desktop",
+        technology: "PySide6",
+        detail:
+          "Enrollment, kiosk, administration and reporting within one application; background workers keep startup responsive.",
       },
       {
-        tier: "Computer Vision Engine",
-        technology: "InsightFace, OpenCV & ONNX Runtime",
-        detail: "Local face detection, landmark alignment, and 512-dimensional embedding generation without cloud latency.",
+        tier: "Inference",
+        technology: "InsightFace & ONNX Runtime",
+        detail:
+          "Uses pretrained buffalo_l weights; does not train a neural network.",
       },
       {
-        tier: "Local Storage & Analytics",
-        technology: "SQLite Relational Database",
-        detail: "Embedded database storing cosine similarity indexing, member profiles, schedules, and audit history.",
+        tier: "Local records",
+        technology: "SQLite & local templates",
+        detail:
+          "Attendance, settings and biometric templates stay on local storage by default.",
       },
     ],
     decisions: [
       {
-        title: "100% Local Inference via ONNX Runtime",
+        title: "Use a pretrained model honestly",
         reason:
-          "Ensures complete biometric privacy by computing facial embeddings on-device without sending facial imagery across the internet, eliminating cloud breach exposure.",
+          "The engineering work integrates recognition into attendance workflows rather than claiming novel model training.",
       },
       {
-        title: "Pre-Flight Diagnostic Doctor Script",
+        title: "Launch without a camera",
         reason:
-          "Validates camera hardware access, model weight hashes, and CPU/CUDA driver compatibility before starting the main attendance loop to prevent runtime crashes.",
+          "Camera-free preflight and fictional demo mode make setup and troubleshooting accessible.",
       },
     ],
     securityDetails: [
-      "Zero cloud biometric transmission: facial templates and embeddings are calculated and stored purely on local disk.",
-      "Audit trail logging for all manual attendance overrides and administrative policy modifications.",
-      "Model weights hash integrity checks to prevent tampered or corrupted ONNX model files.",
+      "Unknown face images are not automatically saved.",
+      "Biometric images and embeddings need informed consent and appropriate access controls.",
+      "Classroom liveness checks are not security-grade anti-spoofing.",
     ],
     testingDetails: [
-      "Built-in doctor diagnostic suite testing camera access, library dependencies, and hardware capabilities.",
-      "Offline demo mode with synthetic/mock image feeds for automated UI verification without webcam hardware.",
-      "Unit tests covering cosine similarity threshold logic and attendance policy window evaluation.",
+      "Documented doctor and project verification commands diagnose installation/runtime prerequisites.",
+      "Pytest is documented; this redesign did not execute the desktop project's tests.",
     ],
     challenges: [
-      "Optimizing inference throughput on standard CPU hardware while maintaining reliable recognition confidence thresholds.",
+      "Supporting varied Windows camera and CPU/GPU environments without freezing the UI.",
     ],
     lessons: [
-      "A robust pre-flight diagnostic check dramatically simplifies troubleshooting when deploying desktop software across varied target machines.",
+      "A reliable setup and recovery path is part of the product experience.",
     ],
   },
   {
     slug: "e-menu-saas",
     name: "E-Menu SaaS",
     shortName: "EM",
-    tagline: "QR-based digital menu platform",
+    tagline: "Digital menus for imperfect connections",
     description:
-      "A restaurant and shop digital-menu platform with a Laravel API, React customer and admin interfaces, MySQL persistence, and PWA support.",
+      "A QR-based menu platform for restaurants and cafés with a React customer/admin frontend, Laravel API, MySQL and PWA support.",
     role: "Personal project · full-stack engineering",
     problem:
-      "Public menus should stay useful on unreliable connections without exposing authenticated administration or allowing unsafe offline transactions.",
+      "Menus should remain readable on weak networks without caching private administration or accepting offline transactions.",
     solution:
-      "The public menu experience uses deliberate caching and cart persistence while authenticated and payment-related operations stay online-only.",
-    architecture: "React customer/admin clients · Laravel API · MySQL · PWA service worker",
+      "Network-first public menu caching and a persistent local cart improve browsing; order/payment submission requires connectivity.",
+    architecture: "React & PWA service worker → Laravel API → MySQL",
     categories: ["Web", "Backend"],
-    stack: ["Laravel", "React", "Tailwind CSS", "MySQL", "PWA", "Vite"],
+    stack: ["React", "Laravel", "Tailwind CSS", "MySQL", "PWA", "Vite"],
     highlights: [
-      "Separated backend API and customer/admin frontend",
-      "Network-first caching for public menu APIs",
-      "Offline cart persistence with blocked payment and order submission while offline",
+      "QR-based public menu entry",
+      "Network-first menu cache with an offline warning",
+      "Authenticated admin and payment data excluded from cache",
     ],
-    security: "Authenticated admin and payment data are deliberately excluded from offline caching.",
-    status: "Public repository",
+    security:
+      "Public/customer shell fallback only; admin APIs and payment-related data remain network-only.",
+    testing:
+      "README defines online/offline browsing and blocked submission checks; not automated-test claims.",
+    status: "Implemented · launch assets pending",
     presentation: "browser",
-    accent: "#e0a55c",
+    accent: "#e1ae7e",
+    featured: false,
     repository: "https://github.com/KoeurngVireakk/e-menu-saas",
-    featured: true,
     architectureTiers: [
       {
-        tier: "Client & Offline Tier",
-        technology: "React 19 & PWA Service Worker",
-        detail: "Vite-bundled SPA with selective cache manifest, offline item browsing, and local cart state.",
+        tier: "Client",
+        technology: "React & Vite PWA",
+        detail:
+          "Static build precache, public menu network-first cache and localStorage cart.",
       },
       {
-        tier: "Backend Service Tier",
-        technology: "Laravel REST API",
-        detail: "Sanctum authentication, menu item management, table QR code routing, and order session validation.",
+        tier: "API",
+        technology: "Laravel",
+        detail:
+          "Customer/admin API with authenticated responses excluded from offline caches.",
       },
       {
-        tier: "Relational Persistence",
-        technology: "MySQL Database",
-        detail: "Normalized catalog tables, modifier groups, pricing tiers, and restaurant tenant records.",
+        tier: "Database",
+        technology: "MySQL",
+        detail: "Persistent menu data behind the API.",
       },
     ],
     decisions: [
       {
-        title: "Network-First Cache for Public Menus, Strict Online for Checkout",
+        title: "Offline reading, online transactions",
         reason:
-          "Diners can browse food catalogs smoothly even in venues with weak cellular signal, while order submissions and payment mutations strictly require verified live connectivity.",
-      },
-      {
-        title: "Exclusion of Admin Endpoints from PWA Cache",
-        reason:
-          "Prevents stale permission data or administrative session tokens from lingering in service worker caches on shared devices.",
+          "Browsing can use cached data; orders and payments must be submitted against live state.",
       },
     ],
     securityDetails: [
-      "Laravel Sanctum token authentication for restaurant owners and staff.",
-      "Explicit service worker cache manifest excluding authenticated API endpoints and customer payment payloads.",
-      "Request validation rules guarding against malformed item options or price manipulation.",
+      "Authenticated admin, payment and payment-proof data are not cached.",
+      "Uncached menu requests show an offline empty/error state.",
     ],
     testingDetails: [
-      "Laravel PHPUnit/Pest feature tests verifying catalog retrieval and order validation endpoints.",
-      "Service worker offline cache behavior tests simulating disconnected network conditions.",
-      "Vite production build and bundle analyzer checks.",
-    ],
-    challenges: [
-      "Preventing split-brain cart states when a user transitions between offline browsing and online order submission.",
-    ],
-    lessons: [
-      "Clear offline boundaries build trust: offline is an enhancement for reading, not a loophole for writing.",
+      "Documented manual scenarios: previously cached menu, uncached offline menu, persistent cart and blocked offline submissions.",
+      "Branded PWA install icons remain a pre-launch task.",
     ],
   },
   {
     slug: "loan-management",
     name: "Loan Management System",
     shortName: "LM",
-    tagline: "Role-based loan operations platform",
+    tagline: "Clear boundaries for loan operations",
     description:
-      "A Spring Boot application for borrower management, loan workflows, approvals, amortization, payments, reporting, audits, and branch-level roles.",
+      "A server-rendered Spring Boot application for borrowers, applications, branch approvals, repayment schedules, payments, reports and audits.",
     role: "Academic system · backend-focused engineering",
     problem:
-      "Loan operations require controlled approvals, reliable calculations, traceable changes, and clear separation between branch responsibilities.",
+      "Financial workflows need controlled approvals, consistent calculations and separation of branch responsibilities.",
     solution:
-      "Transactional services and explicit authorization boundaries coordinate the loan lifecycle from borrower records through payments and reporting.",
-    architecture: "Spring Boot · Thymeleaf · Spring Security · MySQL · Flyway",
+      "Spring Security roles, transactional services and Flyway migrations coordinate the loan lifecycle in one application.",
+    architecture: "Thymeleaf → Spring MVC & Security → JPA / MySQL / Flyway",
     categories: ["Backend", "Web", "Security"],
-    stack: ["Java 25", "Spring Boot", "Thymeleaf", "Spring Security", "MySQL", "Flyway"],
-    highlights: [
-      "Admin, branch manager, and loan officer boundaries",
-      "Transactional services and versioned database migrations",
-      "CSV and PDF reporting with automatic lifecycle handling",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Thymeleaf",
+      "Spring Security",
+      "MySQL",
+      "Flyway",
     ],
-    security: "Spring Security enforces role boundaries across operational responsibilities.",
-    testing: "CI verifies the application against an isolated MySQL service.",
-    status: "Private repository",
+    highlights: [
+      "Admin, branch manager and loan officer roles",
+      "Amortization, full-installment payment and automatic closure",
+      "Filtered CSV/PDF reports and audit history",
+    ],
+    security:
+      "Role-based authorization, secure cookie configuration and inactivity timeout.",
+    testing:
+      "JUnit, Mockito and Spring Boot Test; README describes MySQL-backed CI verification.",
+    status: "Academic implementation · private source",
     presentation: "dashboard",
-    accent: "#6a9ee8",
-    repositoryLabel: "Private repository",
+    accent: "#a5badb",
     featured: false,
+    repositoryLabel: "Private source · academic case study",
     architectureTiers: [
       {
-        tier: "Server-Rendered Presentation",
-        technology: "Spring Boot MVC & Thymeleaf",
-        detail: "Server-rendered HTML views with responsive tabular layouts, amortization charts, and PDF exports.",
+        tier: "Presentation",
+        technology: "Spring MVC & Thymeleaf",
+        detail: "Server-rendered operational views and reporting.",
       },
       {
-        tier: "Security & Business Tier",
-        technology: "Spring Security & Transactional Services",
-        detail: "Role-based access control enforcing Officer vs. Manager sign-offs with ACID transaction boundaries.",
+        tier: "Services",
+        technology: "Spring Security & JPA",
+        detail:
+          "Role checks, calculations and transactional business services.",
       },
       {
-        tier: "Database & Migration Tier",
-        technology: "MySQL & Flyway Migrations",
-        detail: "Versioned SQL migration scripts ensuring repeatable schema deployment and audit trail logging.",
+        tier: "Database",
+        technology: "MySQL & Flyway",
+        detail: "Versioned migrations and schema validation.",
       },
     ],
     decisions: [
       {
-        title: "Deterministic Schema Migrations with Flyway",
+        title: "Version the database with the code",
         reason:
-          "Guarantees that database schemas, foreign keys, and audit tables deploy identically across local development, CI test containers, and staging environments.",
-      },
-      {
-        title: "Multi-Tier Approval State Machine",
-        reason:
-          "Enforces that loan disbursement requires distinct sign-off from both Loan Officers and Branch Managers, preventing unauthorized single-actor fund approval.",
+          "Flyway migrations make schema changes reviewable and repeatable.",
       },
     ],
     securityDetails: [
-      "Spring Security URL authorization filters separating Admin, Branch Manager, and Officer endpoints.",
-      "Cross-Site Request Forgery (CSRF) protection on all form post submissions.",
-      "Encrypted credential storage using BCrypt and session fixation protection.",
+      "Three supported roles separate administration, branch review and loan operations.",
+      "Production requires owner-managed credentials, HTTPS cookies and disabled development seeding.",
     ],
     testingDetails: [
-      "Spring Boot integration tests executed against an isolated MySQL container service in CI.",
-      "Amortization schedule calculation unit tests verifying interest and principal accuracy across payment terms.",
-      "Role access control tests verifying HTTP 403 Forbidden on unauthorized branch administrative routes.",
-    ],
-    challenges: [
-      "Maintaining absolute numerical precision in compound interest and amortization calculations while enforcing branch data isolation.",
-    ],
-    lessons: [
-      "Automating database migrations in version control eliminates drift and ensures reproducible testing.",
+      "README documents Maven test/verify and isolated MySQL CI service.",
+      "No test suite or remote CI result was rerun during this portfolio task.",
     ],
   },
   {
     slug: "sale-management",
     name: "Sale Management System",
     shortName: "SM",
-    tagline: "Sales, inventory, POS, and reporting system",
+    tagline: "The full retail workflow, connected",
     description:
-      "A role-based ASP.NET Core MVC system covering point of sale, catalog, inventory, customers, reporting, receipts, returns, settings, and audit history.",
+      "An ASP.NET Core MVC retail system combining POS, inventory, receiving, customer records, receipts, returns, reporting and administration.",
     role: "Academic system · full-stack engineering",
     problem:
-      "Sales and inventory operations need reliable stock rules, role separation, auditable changes, and a clear path from checkout to returns and reports.",
+      "Retail operations need clear cashier access, stock protection and auditable changes from checkout to returns.",
     solution:
-      "A single MVC system joins POS, inventory controls, customer records, receipts, reporting, and administrative settings around explicit business rules.",
-    architecture: "ASP.NET Core MVC · EF Core · SQL Server · ASP.NET Identity",
+      "Razor views connect business services, EF Core and SQL Server under centrally configured Identity authorization.",
+    architecture: "Razor / ASP.NET Core MVC → EF Core → SQL Server",
     categories: ["Web", "Backend", "Security"],
-    stack: [".NET 10", "ASP.NET Core MVC", "EF Core", "SQL Server", "Tailwind CSS", "xUnit"],
+    stack: ["ASP.NET Core", "EF Core", "SQL Server", "Tailwind CSS", "xUnit"],
     highlights: [
-      "Admin and Cashier access boundaries",
-      "Inventory receiving, adjustments, history, and negative-stock protection",
-      "Centralized authentication and secure request handling",
+      "Admin and cashier access boundaries",
+      "Receiving, adjustments and negative-stock protection",
+      "Receipts, returns, reports and audit logs",
     ],
-    security: "Login rate limiting, antiforgery protection, secure headers, and centralized authorization.",
-    testing: "GitHub Actions builds styles, verifies formatting, runs tests, and publishes artifacts.",
-    status: "Private repository",
+    security:
+      "Identity policies, antiforgery validation, login rate limiting and security headers.",
+    testing:
+      "xUnit tests and CI/CD commands are documented; application tests were not rerun here.",
+    status: "Academic implementation · private source",
     presentation: "pos",
-    accent: "#59bbaa",
-    repositoryLabel: "Private repository",
+    accent: "#8fc3bb",
     featured: false,
+    repositoryLabel: "Private source · academic case study",
     architectureTiers: [
       {
-        tier: "POS Presentation Tier",
-        technology: "ASP.NET Core MVC & Razor Views",
-        detail: "Point of sale interface with barcode scanner input, real-time cart calculations, and receipt generation.",
+        tier: "Presentation",
+        technology: "ASP.NET Core MVC & Razor",
+        detail: "Operational dashboard and POS views.",
       },
       {
-        tier: "Business Logic & ORM",
-        technology: "Entity Framework Core",
-        detail: "Atomic transactional service layer managing negative-stock guards, inventory adjustments, and returns.",
+        tier: "Business",
+        technology: "Services & Entity Framework Core",
+        detail: "Business rules, stock operations and relational persistence.",
       },
       {
-        tier: "Identity & Persistence Tier",
-        technology: "SQL Server & ASP.NET Identity",
-        detail: "Centralized credential storage, role-based authorization policies (Admin vs. Cashier), and audit logs.",
+        tier: "Identity / data",
+        technology: "ASP.NET Identity & SQL Server",
+        detail: "Admin/cashier policies, migrations and audit records.",
       },
     ],
     decisions: [
       {
-        title: "Negative-Stock Guards at Service Layer",
+        title: "Centralize request protection",
         reason:
-          "Prevents concurrent cashier checkout transactions from driving inventory counts below zero by wrapping stock adjustments in atomic database transactions.",
-      },
-      {
-        title: "Rate-Limiting on Authentication and POS Checkout",
-        reason:
-          "Protects login endpoints against brute-force attacks and prevents rapid duplicate receipt generations from accidental double-taps on POS touchscreens.",
+          "Authentication, authorization and antiforgery checks protect operational workflows consistently.",
       },
     ],
     securityDetails: [
-      "ASP.NET Core Identity with password hashing, account lockout policies, and role authorization (Admin vs. Cashier).",
-      "Antiforgery token validation enforced across all POST, PUT, and DELETE actions.",
-      "Security headers (X-Frame-Options, X-Content-Type-Options) to protect administrative interfaces.",
+      "Admin/cashier authorization is enforced by controller policies.",
+      "Login rate limiting, antiforgery validation and response headers are centrally configured.",
     ],
     testingDetails: [
-      "xUnit test suite covering inventory adjustment calculations and checkout transaction invariants.",
-      "EF Core in-memory database tests verifying cascade rules on customer returns and receipts.",
-      "GitHub Actions workflow running code formatting verification, test execution, and deployment artifact bundling.",
+      "Repository documents xUnit regression tests and GitHub Actions CI/CD.",
+      "No live deployment or measured latency claim is made.",
     ],
-    challenges: [
-      "Ensuring sub-second POS checkout response times while atomically updating inventory, customer balances, and tax receipts.",
-    ],
-    lessons: [
-      "Pairing declarative Identity authorization with defensive service layer validations creates a robust multi-tier defense.",
-    ],
+  },
+];
+
+export const skillConstellation = [
+  {
+    name: "React",
+    detail:
+      "Responsive interfaces and connected client workflows, with clear presentation and API boundaries.",
+    projects: ["koupreng-einvitation", "e-menu-saas"],
+  },
+  {
+    name: "TypeScript",
+    detail:
+      "Typed frontend contracts and server-side Firebase Functions across web and mobile systems.",
+    projects: ["koupreng-einvitation", "krama"],
+  },
+  {
+    name: "Java",
+    detail:
+      "Service layers, role boundaries, persistence and server-rendered operational workflows.",
+    projects: ["loan-management", "koupreng-einvitation"],
+  },
+  {
+    name: "Spring Boot",
+    detail:
+      "Backend authority, transaction boundaries and versioned API contracts.",
+    projects: ["loan-management", "koupreng-einvitation"],
+  },
+  {
+    name: "Laravel",
+    detail:
+      "REST APIs that own trusted prices, authorization and relational business state.",
+    projects: ["luna-cafe", "e-menu-saas"],
+  },
+  {
+    name: "Flutter",
+    detail:
+      "Feature-first mobile experiences for phone and tablet, with adaptive layouts and localization.",
+    projects: ["luna-cafe", "krama"],
+  },
+  {
+    name: "Dart",
+    detail:
+      "Domain models, state controllers and data adapters for connected mobile products.",
+    projects: ["luna-cafe", "krama"],
+  },
+  {
+    name: "Python",
+    detail:
+      "Desktop application engineering and integration of pretrained local computer-vision inference.",
+    projects: ["face-attendance-studio"],
+  },
+  {
+    name: "ASP.NET Core",
+    detail: "MVC retail workflows and centrally enforced Identity policies.",
+    projects: ["sale-management"],
+  },
+  {
+    name: "MySQL",
+    detail:
+      "Relational models, versioned migrations and transactional updates behind authoritative APIs.",
+    projects: ["luna-cafe", "loan-management", "e-menu-saas"],
+  },
+  {
+    name: "SQL Server",
+    detail:
+      "Relational retail persistence through Entity Framework Core and tracked migrations.",
+    projects: ["sale-management"],
+  },
+  {
+    name: "Security",
+    detail:
+      "Defensive authorization, role separation, offline-data boundaries and local biometric privacy.",
+    projects: ["luna-cafe", "krama", "face-attendance-studio"],
+  },
+  {
+    name: "Networking",
+    detail:
+      "Academic labs and practical training in LANs, IP addressing, services and connectivity diagnostics.",
+    projects: [],
+  },
+  {
+    name: "Firebase",
+    detail:
+      "Callable Functions, Firestore rules and emulator-driven multi-role demo workflows.",
+    projects: ["krama"],
+  },
+  {
+    name: "Git / CI",
+    detail:
+      "Reviewable source changes, repeatable builds and documented automated verification pipelines.",
+    projects: ["loan-management", "sale-management", "krama"],
   },
 ];
 

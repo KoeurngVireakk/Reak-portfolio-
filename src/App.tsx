@@ -8,9 +8,10 @@ import { Hero } from "./components/sections/Hero";
 import { Journey } from "./components/sections/Journey";
 import { Projects } from "./components/sections/Projects";
 import { SectionTransition } from "./components/visual/SectionTransition";
-import { SystemRail } from "./components/visual/SystemRail";
 import { springSoft } from "./lib/motion";
 import { useActiveSection } from "./lib/useActiveSection";
+import { MotionPreferencesProvider } from "./lib/MotionPreferences";
+import { PWAProvider, PWAStatus } from "./lib/PWA";
 
 type Theme = "dark" | "light";
 
@@ -18,7 +19,8 @@ function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "dark";
 
   const documentTheme = document.documentElement.dataset.theme;
-  if (documentTheme === "dark" || documentTheme === "light") return documentTheme;
+  if (documentTheme === "dark" || documentTheme === "light")
+    return documentTheme;
 
   try {
     const storedTheme = window.localStorage.getItem("portfolio-theme");
@@ -28,13 +30,15 @@ function getInitialTheme(): Theme {
   }
 
   try {
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
   } catch {
     return "dark";
   }
 }
 
-function App() {
+function AppContent() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const { activeSection, activeStage } = useActiveSection();
   const { scrollYProgress } = useScroll();
@@ -54,22 +58,24 @@ function App() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#020503" : "#f6f5f0");
+      ?.setAttribute("content", theme === "dark" ? "#080D19" : "#F3EEE0");
   }, [theme]);
 
   function handleToggleTheme(origin?: { x: number; y: number }) {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     let reduceMotion = false;
     try {
-      reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
     } catch {
       // Use the non-animated path if media-query APIs are unavailable below.
     }
 
     if (
-      reduceMotion
-      || typeof document.startViewTransition !== "function"
-      || typeof document.documentElement.animate !== "function"
+      reduceMotion ||
+      typeof document.startViewTransition !== "function" ||
+      typeof document.documentElement.animate !== "function"
     ) {
       startTransition(() => {
         setTheme(nextTheme);
@@ -81,7 +87,7 @@ function App() {
     const y = origin?.y ?? 32;
     const maxRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+      Math.max(y, window.innerHeight - y),
     );
 
     document.documentElement.dataset.themeTransition = "circular";
@@ -125,7 +131,7 @@ function App() {
       className="site"
       data-active-stage={activeStage.toLowerCase()}
       data-theme={theme}
-      data-styleseed-recipe="expressive-brand"
+      data-design="celestial-engineer"
     >
       <div className="page-atmosphere" aria-hidden="true">
         <span className="atmosphere-identity" />
@@ -143,7 +149,6 @@ function App() {
         Skip to content
       </a>
 
-      <SystemRail activeStage={activeStage} />
 
       <SiteHeader
         activeSection={activeSection}
@@ -164,8 +169,15 @@ function App() {
       </main>
 
       <SiteFooter />
+      <PWAStatus />
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <MotionPreferencesProvider>
+      <PWAProvider><AppContent /></PWAProvider>
+    </MotionPreferencesProvider>
+  );
+}

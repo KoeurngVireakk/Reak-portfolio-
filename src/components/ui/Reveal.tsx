@@ -13,20 +13,26 @@ const revealArchetypes = {
     visible: { opacity: 1, y: 0 },
   },
   structural: {
-    hidden: { opacity: 0, x: -10 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: -20, clipPath: "inset(0% 12% 0% 0%)" },
+    visible: { opacity: 1, x: 0, clipPath: "inset(0% 0% 0% 0%)" },
   },
   system: {
-    hidden: { opacity: 0, scale: 0.99 },
-    visible: { opacity: 1, scale: 1 },
+    hidden: { opacity: 0, scale: 0.97, y: 24, rotateX: 5 },
+    visible: { opacity: 1, scale: 1, y: 0, rotateX: 0 },
   },
   media: {
-    hidden: { opacity: 0, y: 12, scale: 0.985 },
-    visible: { opacity: 1, y: 0, scale: 1 },
+    hidden: { opacity: 0, y: 32, scale: 0.97, rotateX: 6 },
+    visible: { opacity: 1, y: 0, scale: 1, rotateX: 0 },
   },
 } as const;
 
-export function Reveal({ children, className = "", delay = 0, variant = "editorial", ...props }: RevealProps) {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  variant = "editorial",
+  ...props
+}: RevealProps) {
   const reduceMotion = useReducedMotion();
   const canObserve = canObserveViewport();
 
@@ -35,7 +41,9 @@ export function Reveal({ children, className = "", delay = 0, variant = "editori
       className={className}
       initial={reduceMotion || !canObserve ? false : "hidden"}
       transition={{ ...motionTokens.silk, delay: reduceMotion ? 0 : delay }}
-      variants={variant === "editorial" ? revealVariants : revealArchetypes[variant]}
+      variants={
+        variant === "editorial" ? revealVariants : revealArchetypes[variant]
+      }
       viewport={{ once: true, amount: 0.16 }}
       whileInView={canObserve ? "visible" : undefined}
       {...props}

@@ -1,88 +1,44 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
 import { profile } from "../../data/portfolio";
-import { interactionMotion, motionTokens } from "../../lib/motion";
 import { useContinuousMotion } from "../../lib/motionLifecycle";
-import { useFinePointer } from "../../lib/pointer";
 import { GitHubIcon } from "../GitHubIcon";
 import { Container } from "../layout/Container";
-import { Magnetic } from "../motion/Magnetic";
+import { CelestialButton } from "../ui/CelestialButton";
 import { Reveal } from "../ui/Reveal";
-
-const convergenceNodes = [
-  { short: "UI", label: "Client" },
-  { short: "API", label: "Services" },
-  { short: "DATA", label: "Persistence" },
-  { short: "SEC", label: "Security" },
-];
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { active: motionActive, reducedMotion: reduceMotion } = useContinuousMotion(sectionRef, 0.08);
-  const finePointer = useFinePointer();
-  const [pulsing, setPulsing] = useState(false);
-  const pulseTimerRef = useRef<number | null>(null);
-
-  useEffect(() => () => {
-    if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
-  }, []);
-
-  function triggerSignalPulse() {
-    if (reduceMotion || !finePointer || pulsing) return;
-    setPulsing(true);
-    if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
-    pulseTimerRef.current = window.setTimeout(() => {
-      setPulsing(false);
-    }, 700);
-  }
-
+  const { active } = useContinuousMotion(sectionRef, 0.08);
   return (
     <section
       className="section section-anchor contact-section"
-      data-motion-active={motionActive}
+      data-motion-active={active}
       id="contact"
       ref={sectionRef}
       tabIndex={-1}
     >
       <Container>
-        <Reveal className="contact-panel" variant="system">
+        <Reveal className="contact-panel celestial-contact" variant="system">
+          <div className="final-portal" aria-hidden="true">
+            <span />
+            <span />
+          </div>
           <div className="contact-main">
-            <span className="contact-index">Contact // Resolution</span>
-
-            {/* Architecture convergence schematic */}
-            <div className={`contact-convergence ${pulsing ? "is-pulsing" : ""}`} aria-hidden="true">
-              <div className="convergence-kicker">
-                <span>System convergence</span>
-                <span className="convergence-spec">UI · API · DATA · SEC ➔ CONVERSATION</span>
-              </div>
-              <div className="convergence-grid">
-                {convergenceNodes.map((node) => (
-                  <div className="convergence-node" key={node.short}>
-                    <strong>{node.short}</strong>
-                    <small>{node.label}</small>
-                    <i className="convergence-connector" />
-                  </div>
-                ))}
-              </div>
-              <div className="convergence-terminal-line">
-                <i className="terminal-bus" />
-                {pulsing && !reduceMotion ? (
-                  <span className="convergence-pulse-packet" />
-                ) : null}
-              </div>
-            </div>
-
-            <h2>Let&apos;s build software that holds up beyond the demo.</h2>
+            <span className="celestial-kicker">05 / THE NEXT CHAPTER</span>
+            <h2>
+              Good things begin
+              <br />
+              with a <em>conversation.</em>
+            </h2>
             <p>
-              I&apos;m open to internship and junior opportunities where I can contribute to real
-              software while growing in backend engineering, full-stack development, application security, and IT operations.
+              Open to internships and junior engineering roles. Have a useful
+              problem to solve? Let’s talk.
             </p>
           </div>
-
           <div className="contact-details">
             <a href={`mailto:${profile.email}`}>
-              <Mail aria-hidden="true" size={17} />
+              <Mail aria-hidden="true" size={18} />
               <span>
                 <small>Email</small>
                 {profile.email}
@@ -90,35 +46,31 @@ export function Contact() {
               <ArrowUpRight aria-hidden="true" size={16} />
             </a>
             <a href={profile.github} rel="noopener noreferrer" target="_blank">
-              <GitHubIcon size={17} />
+              <GitHubIcon size={18} />
               <span>
-                <small>GitHub</small>
-                KoeurngVireakk
+                <small>GitHub</small>KoeurngVireakk
               </span>
               <ArrowUpRight aria-hidden="true" size={16} />
             </a>
             <div>
-              <MapPin aria-hidden="true" size={17} />
+              <MapPin aria-hidden="true" size={18} />
               <span>
-                <small>Location</small>
+                <small>Based in</small>
                 {profile.location}
               </span>
             </div>
           </div>
-
-          <Magnetic className="contact-magnetic" strength={5}>
-            <motion.a
-              className={`button button-primary contact-button ${pulsing ? "is-signaling" : ""}`}
-              href={`mailto:${profile.email}`}
-              onFocus={triggerSignalPulse}
-              onPointerEnter={triggerSignalPulse}
-              transition={motionTokens.spring}
-              whileHover={reduceMotion ? undefined : interactionMotion.lift}
-              whileTap={reduceMotion ? undefined : interactionMotion.press}
-            >
-              Start a conversation <ArrowUpRight aria-hidden="true" size={16} />
-            </motion.a>
-          </Magnetic>
+          <div className="contact-bottom">
+            <CelestialButton href={`mailto:${profile.email}`}>
+              Start a conversation
+            </CelestialButton>
+            {profile.resumeUrl ? (
+              <a className="text-link" href={profile.resumeUrl} download>
+                <FileText size={16} aria-hidden="true" /> Download résumé
+              </a>
+            ) : null}
+            <span>Thoughtful work. Open possibilities.</span>
+          </div>
         </Reveal>
       </Container>
     </section>

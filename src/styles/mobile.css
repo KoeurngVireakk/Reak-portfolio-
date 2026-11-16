@@ -1,0 +1,428 @@
+﻿/* Mobile refinements: readable content, thumb-sized controls and room for system UI. */
+.hero-human-signature {
+  text-decoration: none;
+  color: var(--foreground);
+  background: var(--surface);
+}
+.hero-human-signature > div > span:first-child {
+  color: var(--muted);
+}
+.hero-signature .hero-profile-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 10px/1.6 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.install-help {
+  margin: 8px 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.install-help summary {
+  min-height: 44px;
+  padding-block: 12px;
+  cursor: pointer;
+  color: var(--foreground);
+}
+.install-help p {
+  margin: 0 0 12px;
+}
+.pwa-status {
+  gap: 10px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 24px;
+}
+.pwa-status > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.pwa-status > span {
+  line-height: 1.5;
+}
+.pwa-status .pwa-dismiss {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--muted);
+}
+.pwa-status button:disabled,
+.nav-preferences button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+html.inspector-open .pwa-status {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --phone-bottom-space: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  html {
+    scroll-padding-top: calc(100px + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: var(--phone-bottom-space);
+  }
+  .site {
+    padding-bottom: var(--phone-bottom-space);
+  }
+  .section-anchor {
+    scroll-margin-top: 0;
+  }
+  .container {
+    width: calc(
+      100% - 2 *
+        max(
+          20px,
+          env(safe-area-inset-left, 0px),
+          env(safe-area-inset-right, 0px)
+        )
+    );
+  }
+  .site-header.refined-header,
+  .site-header.refined-header:not(.is-scrolled),
+  .site-header.refined-header.is-scrolled {
+    width: calc(
+      100% - 2 *
+        max(
+          12px,
+          env(safe-area-inset-left, 0px),
+          env(safe-area-inset-right, 0px)
+        )
+    );
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    min-height: 60px;
+    padding: 7px 9px;
+    box-shadow: 0 8px 30px #00000012;
+  }
+  .refined-header .brand-copy small {
+    display: none;
+  }
+  .refined-header .brand-copy strong {
+    font-size: 23px;
+  }
+  .refined-header .header-actions {
+    gap: 8px;
+  }
+  .nav-menu-toggle {
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .nav-menu-toggle > span {
+    display: inline;
+  }
+  .nav-popover {
+    width: min(360px, calc(100vw - 24px));
+    max-height: calc(
+      100svh - 190px - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
+    padding: 12px;
+  }
+  .nav-popover nav {
+    gap: 6px;
+  }
+  .nav-popover nav a,
+  .nav-preferences button {
+    min-height: 48px;
+    font-size: 14px;
+  }
+  .nav-popover > p {
+    font-size: 12px;
+  }
+  .mobile-bottom-nav {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+    padding: 5px;
+    border-radius: 26px;
+  }
+  .mobile-bottom-nav a {
+    min-height: 54px;
+    font-size: 11px;
+    line-height: 1.2;
+    gap: 5px;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+  .mobile-bottom-nav a:active {
+    background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  }
+  .pwa-status {
+    bottom: var(--phone-bottom-space);
+    max-width: calc(100% - 28px);
+    font-size: 12px;
+  }
+  .pwa-status > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .engineering-inspector-panel {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .inspector-footer {
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  .celestial-hero .hero-copy {
+    padding-top: 0;
+  }
+  .hero-layout.celestial-hero-layout {
+    min-height: auto;
+    padding: calc(110px + env(safe-area-inset-top, 0px)) 0 32px;
+  }
+  .celestial-hero .celestial-edition {
+    display: none;
+  }
+  .celestial-hero .hero-overline {
+    margin: 0 0 20px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .celestial-hero h1 {
+    font-size: clamp(4.2rem, 17.2vw, 6rem);
+    overflow-wrap: anywhere;
+  }
+  .celestial-role {
+    font-size: 14px;
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  .celestial-hero .hero-intro {
+    font-size: 15px;
+    max-width: 34ch;
+    line-height: 1.8;
+    margin-top: 16px;
+  }
+  .celestial-hero .hero-actions {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .celestial-hero .hero-actions .celestial-button {
+    min-height: 54px;
+    font-size: 12px;
+    padding-inline: 14px;
+  }
+  .hero-location-line {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+  .hero-human-signature {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    margin-top: 30px;
+    padding: 14px 16px;
+    gap: 14px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    box-shadow: none;
+  }
+  .hero-human-signature picture {
+    width: 42px;
+    height: 50px;
+    flex-shrink: 0;
+  }
+  .hero-human-signature strong {
+    font-size: 14px;
+  }
+  .hero-human-signature > div > span:first-child {
+    font: 11px/1.4 var(--font-sans);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .hero-signature .hero-profile-location {
+    font-size: 11px;
+  }
+  .hero-scroll-cue {
+    display: none;
+  }
+  .celestial-scene {
+    bottom: 0;
+  }
+  .celestial-hero .fact-rail {
+    width: calc(100% - 40px);
+  }
+  .celestial-hero .fact-rail > div {
+    padding: 16px 10px 16px 0;
+    min-height: 76px;
+  }
+  .fact-rail strong {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .fact-rail > a {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .section-heading-copy h2 {
+    font-size: clamp(2.3rem, 10vw, 3rem);
+    line-height: 1.12;
+  }
+  .section-heading-copy p,
+  .about-statement > p,
+  .journey-list p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .profile-summary dd {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .skills-details > summary {
+    min-height: 56px;
+    font-size: 14px;
+  }
+  .constellation-node {
+    min-height: 48px;
+  }
+  .project-filters {
+    gap: 8px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .project-filters button {
+    min-height: 44px;
+    min-width: 48px;
+    padding-inline: 16px;
+    font-size: 12px;
+  }
+  .featured-chapter {
+    padding: 18px;
+    border-radius: 24px;
+  }
+  .realm-stage {
+    min-height: 300px;
+  }
+  .realm-tier strong {
+    font-size: 13px;
+  }
+  .realm-missing-note {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .compact-project-content > .project-tagline {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .compact-project-content .project-description {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .compact-project-content .tech-list {
+    gap: 6px;
+  }
+  .compact-project-content .tech-list li {
+    font-size: 10px;
+    padding: 6px 9px;
+    border-radius: 8px;
+  }
+  .compact-project-content .project-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .compact-project-content .inspect-system-btn {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 50px;
+    font-size: 12px;
+    padding-inline: 18px;
+  }
+  .compact-project-content .project-repo-link {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .compact-project-content .private-label {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .contact-panel.celestial-contact {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  .contact-panel h2 {
+    font-size: clamp(2rem, 8.8vw, 2.7rem);
+    overflow-wrap: anywhere;
+  }
+  .contact-panel .contact-main > p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .contact-details > a {
+    min-height: 68px;
+  }
+  .contact-details > a > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .contact-details > a > svg {
+    flex-shrink: 0;
+  }
+  .contact-bottom > .magnetic,
+  .contact-bottom .celestial-button {
+    width: 100%;
+  }
+  .contact-bottom .celestial-button {
+    min-height: 54px;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .celestial-hero h1 {
+    font-size: clamp(3.5rem, 19vw, 4.2rem);
+  }
+  .refined-header .brand {
+    gap: 7px;
+  }
+  .refined-header .brand-copy strong {
+    font-size: 20px;
+  }
+  .nav-menu-toggle {
+    padding-inline: 10px;
+  }
+  .celestial-hero .hero-actions {
+    flex-wrap: wrap;
+  }
+  .celestial-hero .hero-actions > .magnetic {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+  .celestial-hero .hero-actions .celestial-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  /* Landscape leaves the reading area clear; every destination remains in Menu. */
+  .mobile-bottom-nav {
+    display: none;
+  }
+  :root {
+    --phone-bottom-space: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .nav-popover {
+    max-height: calc(100svh - 100px - env(safe-area-inset-top, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bottom-nav a {
+    transition: none;
+  }
+}

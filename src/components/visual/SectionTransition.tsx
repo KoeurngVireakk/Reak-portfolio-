@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { motionEasings, revealSoftTransition } from "../../lib/motion";
 import { canObserveViewport, useSafeInView } from "../../lib/motionLifecycle";
 
@@ -42,6 +47,11 @@ export function SectionTransition({ from, to }: SectionTransitionProps) {
   const inView = useSafeInView(containerRef, 0.65, true);
   const canObserve = canObserveViewport();
   const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const orbitRotation = useTransform(scrollYProgress, [0, 1], [-55, 55]);
   const transitionKey = `${from}->${to}`;
   const motif = transitionMotifs[transitionKey] ?? {
     phase: "Conduit",
@@ -73,6 +83,10 @@ export function SectionTransition({ from, to }: SectionTransitionProps) {
 
         {/* Evolving geometric conduit motif in center */}
         <div className={`transition-motif-badge shape-${motif.shape}`}>
+          <motion.span
+            className="transition-orbit"
+            style={{ rotate: reduceMotion ? 0 : orbitRotation }}
+          />
           <span className="motif-shape-indicator" />
           <span className="motif-text">{motif.label}</span>
         </div>
@@ -99,7 +113,9 @@ export function SectionTransition({ from, to }: SectionTransitionProps) {
 
       <div className="transition-endpoint endpoint-to">
         <span className="endpoint-name">{to}</span>
-        <small className="endpoint-code">{motif.phase.split(" → ")[1] ?? "Next"}</small>
+        <small className="endpoint-code">
+          {motif.phase.split(" → ")[1] ?? "Next"}
+        </small>
       </div>
     </div>
   );

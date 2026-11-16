@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#020503" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-title" content="Vireak" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#080d19" />
     <meta name="color-scheme" content="dark light" />
     <script>
       (() => {
@@ -25,10 +27,10 @@
         document.documentElement.style.colorScheme = theme;
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute("content", theme === "dark" ? "#020503" : "#f6f5f0");
+          ?.setAttribute("content", theme === "dark" ? "#080d19" : "#f3eee0");
       })();
     </script>
-    <title>Koeurng Vireak — Information Technology & Full-Stack Systems</title>
+    <title>Koeurng Vireak — Celestial Engineer | Full-Stack Developer</title>
     <link rel="canonical" href="https://reak-portfolio-brown.vercel.app/" />
     <meta
       name="description"
@@ -41,7 +43,7 @@
     <meta name="author" content="Koeurng Vireak" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Koeurng Vireak — Information Technology & Full-Stack Systems" />
+    <meta property="og:title" content="Koeurng Vireak — Celestial Engineer | Full-Stack Developer" />
     <meta
       property="og:description"
       content="Final-year IT student portfolio featuring production-minded systems across web, backend, mobile, application security, and IT infrastructure foundations."
@@ -54,12 +56,15 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Koeurng Vireak — Information Technology & Full-Stack Systems" />
+    <meta name="twitter:title" content="Koeurng Vireak — Celestial Engineer | Full-Stack Developer" />
     <meta name="twitter:description" content="Final-year IT student portfolio featuring production-minded systems across web, backend, mobile, application security, and IT infrastructure foundations." />
 
     <!-- Favicon & PWA -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="preload" as="image" href="/images/celestial-gate-mobile.webp" media="(max-width: 700px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/celestial-gate.webp" media="(min-width: 701px)" fetchpriority="high" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -108,6 +113,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:60px auto;padding:24px;font-family:system-ui;line-height:1.8;background:#080d19;color:#f3eee0">
+        <h1>Koeurng Vireak</h1>
+        <p>Full-stack developer and final-year Information Technology student at Build Bright University, Battambang, Cambodia.</p>
+        <p>I build practical software with React, TypeScript, Spring Boot, Laravel, Flutter, Python and relational databases.</p>
+        <h2>Selected work</h2>
+        <p>Luna Cafe: Flutter/Laravel phone and tablet POS, configurable modifiers, inventory and server-quoted USD/KHR settlement. Private source; device acceptance remains.</p>
+        <p>KRAMA: university Flutter/Firebase fashion demo. Payments are simulated.</p>
+        <p><a href="https://github.com/Ny-Panha/Koupreng-invitation_project">Koupreng E-Invitation</a>, <a href="https://github.com/KoeurngVireakk/face_attendance_recognition">Face Attendance Studio</a>, and <a href="https://github.com/KoeurngVireakk/e-menu-saas">E-Menu SaaS</a>.</p>
+        <p>Enable JavaScript for interactive case studies, skill exploration and the full portfolio.</p>
+        <p><a href="mailto:koeurngvireak@bb.bbu.edu.kh">Email me</a> or <a href="https://github.com/KoeurngVireakk">visit my GitHub</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

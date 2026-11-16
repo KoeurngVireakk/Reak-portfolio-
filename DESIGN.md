@@ -1,95 +1,71 @@
-# Portfolio V5 design system
+# Celestial Engineer — V6 design architecture
 
-## Direction
+## Visual idea
 
-**Systems Field Manual** is the V5 expression of Cinematic Spatial Engineering. It combines editorial hierarchy, product evidence, and system architecture. The connected `UI → API → Data → Security` language begins in the portrait scene, activates in capabilities, frames project evidence, tracks progress at the viewport edge, and resolves into contact.
+A gold gateway opens onto mist-covered mountains: a metaphor for the space between imagination and dependable software. The environment supports a professional engineering portfolio. Large serif display type, restrained Manrope copy, genuine portrait photography, quiet technical metadata and clear calls to action carry the narrative.
 
-The interface spends visual intensity in the hero, capability model, project proof, and contact resolution. Reading sections stay quiet, spacious, and recruiter-friendly. Section connectors make each transition feel causal rather than decorative.
+Chinese references are environmental and abstract: mountains, cloud/silk trails, circular gates, gold hairlines, a learning inscription and an ink-like timeline. There are no copied characters or production backgrounds. Content and interactions remain understandable without this decorative layer.
 
-## Color and light
+## Semantic palette
 
-- Canvas: `#020503`
-- Surface: `#0a0d0b`
-- Raised surface: `#101512`
-- Foreground: `#eff3f1`
-- Muted foreground: `#a1a6a3`
-- Structural border: `#323a36`
-- Botanical primary: `#7ac39e`
-- Tonal accent: `#77cdc2`
-- Focus: `#95c9ff`
+| Role | Dark | Light |
+| --- | --- | --- |
+| Canvas | Abyss Ink `#080D19` | Moon Ivory `#F3EEE0` |
+| Surface | `#0E1726` | `#FAF7EF` |
+| Raised | `#131F2E` | `#FFFFFF` |
+| Foreground | Moon Ivory `#F3EEE0` | `#142B35` |
+| Muted copy | `#AEBAC6` | `#485B65` |
+| Primary | Celestial Gold `#D6B36D` | Deep Gold `#795616` |
+| Accent | Spirit Cyan `#74DFE4` | Deep Cyan `#145962` |
+| Focus | `#91E8ED` | `#12586D` |
 
-Light mode maps the same semantic roles to a warm neutral canvas. Project colors are categorical accents used only for glows, system paths, identifiers, and mockup highlights.
+Midnight Jade `#123E46` anchors atmospheric surfaces. Gold and cyan accents do not substitute for text labels, status or selection semantics. Project realm accents are categorical decoration; normal copy uses semantic foreground roles.
 
-## Typography
+Tokens live in `src/styles/tokens.css`; V6 compositions and responsive ownership live in `src/styles/celestial.css`. Existing base, component, responsive and accessibility modules remain available to the Inspector and capability system. Dimming inactive architecture labels was removed after contrast testing.
 
-Manrope Variable carries display and body content. Display headings use tight tracking and compact line height; body copy stays near a 50–75 character measure. The system monospace stack is reserved for architecture nodes, coordinates, status, and technical metadata.
+## Typography and layout
 
-## Layout and spacing
+Manrope is self-hosted with `font-display: swap`. A local editorial serif stack is used for the name, section titles, project names and closing invitation. Monospace is reserved for metadata. Body copy uses readable line lengths, 1.8–1.9 line height and foreground/muted contrast. Micro-labels are secondary metadata; important actions and evidence remain normal readable text.
 
-The core spacing scale is `4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96`. Sections use fluid spacing from 104–168 px. The desktop hero is an editorial split; mobile becomes a deliberate copy-first sequence with a simplified static scene.
+The 1240px container uses fluid side margins. Section structure moves from full landscape to editorial profile, connected skills, detailed project evidence, timeline and contact. Featured cases use a compact two-column grid on desktop and a single column on mobile, with their own media and concise copy. Detailed architecture, limitations and testing evidence remain in the Inspector. At compact widths the constellation becomes a normal grid of buttons, with an adjacent evidence panel below. It never requires precision dragging or hover.
 
-## Geometry and surfaces
+## Asset layers
 
-Controls use 8 px radii and content surfaces use restrained 14 px radii. The hero portrait uses a larger silhouette geometry as the single exception. Separation follows whitespace, tonal change, hairline, then shadow. Glass treatment is limited to navigation, technical labels, and architecture nodes.
+The hero's 175KB WebP desktop poster and 43KB mobile poster render before optional depth effects. The real portrait remains recognizable in both the hero signature and profile. Atmosphere uses a static image, simple geometric rings and one low-cost transform/opacity mist animation. Below-fold app captures load lazily with reserved dimensions and a retry path.
 
-## Depth and elevation
+Luna Cafe and Koupreng display real inspected development captures. Other realms use concise diagrams explicitly labeled as architecture rather than app screenshots. The raw generated environment remains in the generation library; optimized project-bound files live in `public/images/`. Provenance and the generation prompt are recorded alongside them.
 
-CSS perspective establishes three semantic depth bands:
+## Motion grammar
 
-- Far: grid, topology, and ambient mesh
-- Content: portrait and product evidence
-- Near: system labels, connection nodes, and inspection details
+`src/lib/motion.ts` defines interface feedback, editorial arrival, state continuity and spatial springs, plus shared depth, pointer and stagger values. One animation owner controls each property:
 
-Mockups use restrained perspective, screen illumination, edge reflections, and layered shadows. No content depends on 3D.
+- Motion: headline and section reveals, pointer springs, native-scroll scene transformation, timeline progress and project handoffs.
+- CSS: short hover/focus/tap feedback, atmospheric mist and the existing technology rail.
+- React View Transitions: project filtering and supported theme changes.
 
-## Motion
+Native scroll and Motion form the interface motion system. The hero uses an optimized landscape with restrained pointer/scroll depth, geometric orbital lines and mist. The 3D character and WebGL renderer have been removed at the owner's request; there is no model download or animation playback control. The authentic profile photograph remains a separate semantic image.
 
-Motion categories are ambient, editorial reveal, interaction, navigation, project transition, scroll-linked progress, and spatial spring. Animations use transform and opacity, retain native scrolling, and never block content. Section titles reveal as a single staggered semantic unit. Project filtering uses React 19.3 View Transitions; physical scroll changes continue to use Motion springs.
+`useContinuousMotion` combines intersection, document visibility, reduced-motion preference and a persisted explicit pause setting. The header control stops ambient motion and pointer effects. Reduced motion bypasses parallax, loops and shared-element travel. Native scroll is never replaced or pinned.
 
-Continuous motion pauses when offscreen, when the document is hidden, when the user invokes the rail control, or when `prefers-reduced-motion` is active. Reduced motion removes parallax, pulses, scanning, continuous rails, view-transition choreography, and spatial transforms while preserving the complete composition.
+## Interaction and accessibility
 
-## Transition system
+Navigation supports section tracking, focus restoration, hash history, theme switching and mobile Escape/outside-click behavior. Technology buttons expose pressed state and update a polite live evidence panel. Existing capability tabs retain arrow/Home/End navigation. Project filters retain pressed state, live counts and query history.
 
-- Same-page navigation moves focus to the destination and uses native smooth scrolling only when motion is allowed.
-- Project-filter state is reflected in `?work=` and participates in browser history.
-- A shared filter indicator provides continuity between filter states.
-- Project entries and exits use short opacity/transform transitions; no long-lived page snapshot is kept.
-- Theme changes use React scheduling without animating every page pixel.
+The Inspector remains lazy with accessible tabs, Escape, focus trapping/restoration and deep links. Both stale-chunk recovery and failed media have functional recovery controls. The recovery dialog now also traps focus and supports Escape. Content remains readable under reduced motion; a separate static summary is available with JavaScript disabled.
 
-## Accessibility
+## Integrity and operational boundaries
 
-Semantic landmarks and headings are preserved. Controls meet 44 px touch targets, focus remains visible, capability selection uses a vertical ARIA tab pattern with arrow-key navigation, and same-page links restore programmatic focus. The technology rail has a visible pause/resume control. Content never depends on hover, and the system flow includes a readable accessible label. Dark and light modes maintain semantic contrast roles.
+No invented skills, percentages, employment, traffic, awards or production-readiness claims. Repository verification is distinguished from tests actually executed in this portfolio workspace. Private source never receives a public-code link. No unredacted CV or private documentation is copied to public assets.
 
-## Performance policy
+Canonical metadata, sitemap, robots and Vercel configuration preserve the production origin and static deployment model. The feature branch is local work; deployment and merge are separate actions.
 
-- Spatial scenes use CSS transforms and existing Motion primitives; no WebGL runtime is shipped.
-- Desktop and mobile project media are mutually mounted rather than duplicated and hidden.
-- Media-query and visibility subscriptions are shared through external stores.
-- Safe, non-sticky below-fold sections use `content-visibility: auto` with intrinsic-size fallbacks; sticky and scroll-observed sections remain fully rendered. Project images are lazy-loaded with fixed dimensions.
-- Hero and rail loops stop when they cannot contribute to the current viewport.
-- Pointer-driven effects run only for fine pointers and update MotionValues or CSS variables; React state changes only when a semantic scene node changes.
-- The Engineering Inspector remains a lazy boundary with a reload/close recovery path for stale deployment chunks.
-- Bundle or visual-effect changes require before/after evidence; theoretical savings do not justify replacing established libraries or removing useful identity.
+## Navigation and brevity
 
-## Production invariants
+Rounded controls, four desktop section links, a clear contact CTA, a compact preferences menu and four mobile bottom destinations replace the crowded navigation. Engineering foundations are collapsed by default, featured summaries are short, secondary projects omit large diagrams, and the timeline contains three milestones. Mobile uses a compact landscape-led hero with no reserved character stage.
 
-- Each section has one dominant interaction or reading task; secondary controls remain subordinate.
-- Every public claim and project detail is owned by verified portfolio data, never invented metrics, clients, employment, traffic, or certifications.
-- Motion supports sequence, state, or spatial continuity and must never delay access to content.
-- Accessibility, responsive stability, and browser resilience may refine presentation, but Phase 1–5 identity and functionality remain intact.
-- Canonical metadata, crawl files, deployment headers, and the public URL must stay synchronized when the production domain changes.
 
-## Breakpoints
+## Mobile and installed experience
 
-- Compact mobile: 320–360 px
-- Mobile: 375–430 px
-- Tablet: 768 px
-- Compact desktop: 1024 px
-- Desktop: 1280–1440 px
-- Wide desktop: 1920 px
+`src/styles/mobile.css` owns the final touch composition: an in-flow landscape hero, legible body text, a tappable profile, large rounded actions, all-visible wrapped filters and full-width case-study controls. The four-item dock has safe-area clearance and yields to the menu in short landscape windows. The header has a visible Menu label; sections account for the header once when navigating.
 
-Pointer-only depth is disabled on coarse pointers. Sticky project storytelling becomes a linear media-first narrative below 900 px.
-
-## Asset policy
-
-The portrait uses a 94 KB WebP source with an optimized JPEG fallback. Project screenshots are never fabricated; missing media remains clearly marked. Technology marks come from the CC0-licensed Simple Icons project and render monochromatically.
+Install guidance is contextual in Menu, with no first-visit install interruption. Offline/update notices can be dismissed, and update actions remain in Menu. Matching build files, the Inspector and portfolio imagery are saved before reporting offline readiness. Updates require a tap and preserve deep-link/filter state. The 3D character remains removed.

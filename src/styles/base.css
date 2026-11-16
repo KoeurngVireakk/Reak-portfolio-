@@ -14,7 +14,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #020503;
+  background: #080d19;
   overflow-x: clip;
 }
 
@@ -23,7 +23,7 @@ body {
   margin: 0;
   overflow-x: clip;
   background: inherit;
-  color: #eff3f1;
+  color: #f3eee0;
 }
 
 button {

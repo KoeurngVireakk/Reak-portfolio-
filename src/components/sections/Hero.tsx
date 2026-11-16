@@ -1,98 +1,87 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { GitHubIcon } from "../GitHubIcon";
 import { Container } from "../layout/Container";
 import { facts, profile } from "../../data/portfolio";
-import { heroItemVariants, interactionMotion, motionTokens, staggerSlow } from "../../lib/motion";
-import { CursorSpotlight } from "../motion/CursorSpotlight";
+import { heroItemVariants, staggerSlow } from "../../lib/motion";
 import { HeadlineReveal } from "../motion/HeadlineReveal";
-import { Magnetic } from "../motion/Magnetic";
+import { CelestialButton } from "../ui/CelestialButton";
 import { HeroSpatialScene } from "../visual/HeroSpatialScene";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
-
   return (
-    <section className="hero section-anchor" id="home" tabIndex={-1}>
-      <CursorSpotlight />
-      <Container className="hero-layout">
+    <section
+      className="hero celestial-hero section-anchor"
+      id="home"
+      tabIndex={-1}
+    >
+      <HeroSpatialScene />
+      <Container className="hero-layout celestial-hero-layout">
         <motion.div
           className="hero-copy"
           animate="visible"
           initial={reduceMotion ? false : "hidden"}
           variants={staggerSlow}
         >
-          <motion.div className="availability" variants={heroItemVariants}>
-            <span aria-hidden="true" />
-            Open to internship and junior opportunities
-          </motion.div>
-
+          <motion.p className="celestial-edition" variants={heroItemVariants}>
+            <span /> PORTFOLIO / VI <span className="edition-rule" /> THE
+            CELESTIAL ENGINEER
+          </motion.p>
           <motion.p className="hero-overline" variants={heroItemVariants}>
-            Koeurng Vireak · Battambang, Cambodia
+            An engineer’s mind. An explorer’s spirit.
           </motion.p>
-
-          <motion.div variants={heroItemVariants}>
-            <HeadlineReveal lines={["Full-stack developer", "building systems with depth."]} />
-          </motion.div>
-
+          <HeadlineReveal lines={["Koeurng", "Vireak."]} />
+          <motion.p className="celestial-role" variants={heroItemVariants}>
+            Full-stack developer <span>·</span> IT student
+          </motion.p>
           <motion.p className="hero-intro" variants={heroItemVariants}>
-            Final-year Information Technology student building practical software across
-            full-stack development, backend systems, application security, and IT infrastructure.
+            Thoughtful interfaces. Dependable systems.
+            <br />
+            Building from Battambang, Cambodia.
           </motion.p>
-
           <motion.div className="hero-actions" variants={heroItemVariants}>
-            <Magnetic>
-              <motion.a
-                className="button button-primary"
-                href="#projects"
-                transition={motionTokens.springInteractive}
-                whileHover={reduceMotion ? undefined : interactionMotion.lift}
-                whileTap={reduceMotion ? undefined : interactionMotion.press}
-              >
-                View projects <ArrowDown aria-hidden="true" size={16} />
-              </motion.a>
-            </Magnetic>
-            <Magnetic>
-              <motion.a
-                className="button button-secondary"
-                href={profile.github}
-                rel="noopener noreferrer"
-                target="_blank"
-                transition={motionTokens.springInteractive}
-                whileHover={reduceMotion ? undefined : interactionMotion.lift}
-                whileTap={reduceMotion ? undefined : interactionMotion.press}
-              >
-                <GitHubIcon size={16} /> GitHub
-              </motion.a>
-            </Magnetic>
-            <a className="text-link" href={`mailto:${profile.email}`}>
-              Contact <ArrowUpRight aria-hidden="true" size={15} />
-            </a>
+            <CelestialButton href="#projects" direction="down">
+              Explore my work
+            </CelestialButton>
+            <CelestialButton href="#contact" variant="secondary">
+              Let’s connect
+            </CelestialButton>
           </motion.div>
-
-          <motion.div className="hero-focus" variants={heroItemVariants}>
-            <span>Core disciplines</span>
-            <ul>
-              <li>Full-stack engineering</li>
-              <li>Backend systems</li>
-              <li>Application security</li>
-              <li>IT & network foundations</li>
-            </ul>
+          <motion.div
+            className="hero-location-line"
+            variants={heroItemVariants}
+          >
+            <span className="availability-dot" /> Open to internship & junior
+            opportunities
           </motion.div>
         </motion.div>
-
-        <div className="portrait-column"><HeroSpatialScene /></div>
+        <a className="hero-signature hero-human-signature" href="#about">
+          <picture>
+            <source srcSet={profile.avatarWebp} type="image/webp" />
+            <img src={profile.avatar} alt="" width="880" height="1600" />
+          </picture>
+          <div>
+            <span>Meet the developer</span>
+            <strong>{profile.name}</strong>
+            <span className="hero-profile-location">
+              <MapPin size={11} aria-hidden="true" /> {profile.location}
+            </span>
+          </div>
+        </a>
+        <a className="hero-scroll-cue" href="#projects">
+          <span>EXPLORE THE WORK</span>
+          <ArrowDown size={16} aria-hidden="true" />
+        </a>
       </Container>
-
       <Container className="fact-rail" aria-label="Profile facts">
-        {facts.map((fact) => (
+        {facts.slice(0, 3).map((fact) => (
           <div key={fact.label}>
             <span>{fact.label}</span>
             <strong>{fact.value}</strong>
           </div>
         ))}
         <a href="#about">
-          Read the profile <ArrowDown aria-hidden="true" size={15} />
+          Meet the developer <ArrowDown size={14} aria-hidden="true" />
         </a>
       </Container>
     </section>

@@ -13,17 +13,29 @@ import {
   type ErrorInfo,
   type ReactNode,
 } from "react";
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, LockKeyhole, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  LockKeyhole,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { projects, type Project, type ProjectCategory } from "../../data/portfolio";
-import { motionTokens, projectDepth, projectTransition } from "../../lib/motion";
+import {
+  projects,
+  type Project,
+  type ProjectCategory,
+} from "../../data/portfolio";
+import {
+  motionTokens,
+  projectDepth,
+  projectTransition,
+} from "../../lib/motion";
 import { canObserveViewport } from "../../lib/motionLifecycle";
 import { ProjectMedia } from "../projects/ProjectMedia";
 import { type InspectorTab } from "../projects/EngineeringInspector";
 import { SectionHeading } from "../SectionHeading";
 import { Container } from "../layout/Container";
 import { Reveal } from "../ui/Reveal";
-import { useMediaQuery } from "../../lib/pointer";
 
 const EngineeringInspector = lazy(() =>
   import("../projects/EngineeringInspector").then((mod) => ({
@@ -36,6 +48,85 @@ type InspectorLoadBoundaryProps = {
   onClose: () => void;
   resetKey: string;
 };
+
+function InspectorRecovery({ onClose }: { onClose: () => void }) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panel.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, []);
+  return (
+    <div
+      aria-labelledby="inspector-load-error-title"
+      aria-modal="true"
+      className="engineering-inspector-overlay"
+      role="alertdialog"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+        if (event.key !== "Tab") return;
+        const controls =
+          panel.current?.querySelectorAll<HTMLButtonElement>("button");
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }}
+    >
+      <button
+        aria-label="Close Engineering Inspector"
+        className="engineering-inspector-backdrop"
+        onClick={onClose}
+        tabIndex={-1}
+        type="button"
+      />
+      <div
+        className="engineering-inspector-panel inspector-load-fallback"
+        ref={panel}
+        role="document"
+      >
+        <p className="pane-kicker">INSPECTOR UNAVAILABLE</p>
+        <h2 id="inspector-load-error-title">
+          The project details could not be loaded.
+        </h2>
+        <p>
+          The site may have been updated while this page was open. Reload to
+          request the latest files.
+        </p>
+        <div className="inspector-load-actions">
+          <button
+            className="button button-primary"
+            onClick={() => window.location.reload()}
+            type="button"
+          >
+            Reload Portfolio
+          </button>
+          <button
+            className="button button-secondary"
+            onClick={onClose}
+            type="button"
+          >
+            Close Inspector
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 class InspectorLoadBoundary extends Component<
   InspectorLoadBoundaryProps,
@@ -59,36 +150,7 @@ class InspectorLoadBoundary extends Component<
 
   render() {
     if (!this.state.failed) return this.props.children;
-
-    return (
-      <div
-        aria-labelledby="inspector-load-error-title"
-        aria-modal="true"
-        className="engineering-inspector-overlay"
-        role="alertdialog"
-      >
-        <button
-          aria-label="Close Engineering Inspector"
-          className="engineering-inspector-backdrop"
-          onClick={this.props.onClose}
-          tabIndex={-1}
-          type="button"
-        />
-        <div className="engineering-inspector-panel inspector-load-fallback" role="document">
-          <p className="pane-kicker">INSPECTOR UNAVAILABLE</p>
-          <h2 id="inspector-load-error-title">The project details could not be loaded.</h2>
-          <p>The site may have been updated while this page was open. Reload to request the latest files.</p>
-          <div className="inspector-load-actions">
-            <button className="button button-primary" onClick={() => window.location.reload()} type="button">
-              Reload Portfolio
-            </button>
-            <button className="button button-secondary" onClick={this.props.onClose} type="button">
-              Close Inspector
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    return <InspectorRecovery onClose={this.props.onClose} />;
   }
 }
 
@@ -108,18 +170,29 @@ function getCategoryFromUrl(): { category: ProjectFilter; invalid: boolean } {
   const requested = new URL(window.location.href).searchParams.get("work");
   if (!requested) return { category: "All", invalid: false };
 
-  const category = categories.find((item) => item.toLowerCase() === requested.toLowerCase());
+  const category = categories.find(
+    (item) => item.toLowerCase() === requested.toLowerCase(),
+  );
   return category
     ? { category, invalid: false }
     : { category: "All", invalid: true };
 }
 
-function getInspectorFromUrl(): { projectSlug: string | null; view: InspectorTab | null } {
+function getInspectorFromUrl(): {
+  projectSlug: string | null;
+  view: InspectorTab | null;
+} {
   if (typeof window === "undefined") return { projectSlug: null, view: null };
   const params = new URL(window.location.href).searchParams;
   const projectSlug = params.get("project");
   const viewParam = params.get("view") as InspectorTab | null;
-  const validViews: InspectorTab[] = ["overview", "architecture", "security", "testing", "decisions"];
+  const validViews: InspectorTab[] = [
+    "overview",
+    "architecture",
+    "security",
+    "testing",
+    "decisions",
+  ];
   const view = viewParam && validViews.includes(viewParam) ? viewParam : null;
   return { projectSlug, view };
 }
@@ -127,8 +200,10 @@ function getInspectorFromUrl(): { projectSlug: string | null; view: InspectorTab
 function projectSupportsInspectorTab(project: Project, tab: InspectorTab) {
   if (tab === "overview") return true;
   if (tab === "architecture") return Boolean(project.architectureTiers?.length);
-  if (tab === "security") return Boolean(project.securityDetails?.length || project.security);
-  if (tab === "testing") return Boolean(project.testingDetails?.length || project.testing);
+  if (tab === "security")
+    return Boolean(project.securityDetails?.length || project.security);
+  if (tab === "testing")
+    return Boolean(project.testingDetails?.length || project.testing);
   return Boolean(project.decisions?.length);
 }
 
@@ -145,8 +220,16 @@ function sanitizeCurrentUrl() {
 
   const rawProject = url.searchParams.get("project");
   const rawView = url.searchParams.get("view");
-  const validViews: InspectorTab[] = ["overview", "architecture", "security", "testing", "decisions"];
-  const project = rawProject ? projects.find((item) => item.slug === rawProject) : undefined;
+  const validViews: InspectorTab[] = [
+    "overview",
+    "architecture",
+    "security",
+    "testing",
+    "decisions",
+  ];
+  const project = rawProject
+    ? projects.find((item) => item.slug === rawProject)
+    : undefined;
 
   if (rawProject && !project) {
     url.searchParams.delete("project");
@@ -157,12 +240,12 @@ function sanitizeCurrentUrl() {
     changed = true;
   } else if (project && rawView) {
     const requestedView = validViews.includes(rawView as InspectorTab)
-      ? rawView as InspectorTab
+      ? (rawView as InspectorTab)
       : null;
     if (
-      requestedView === null
-      || requestedView === "overview"
-      || !projectSupportsInspectorTab(project, requestedView)
+      requestedView === null ||
+      requestedView === "overview" ||
+      !projectSupportsInspectorTab(project, requestedView)
     ) {
       url.searchParams.delete("view");
       changed = true;
@@ -170,11 +253,19 @@ function sanitizeCurrentUrl() {
   }
 
   if (changed) {
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
   }
 }
 
-function updateInspectorUrl(project: Project | null, tab?: InspectorTab, replace = false) {
+function updateInspectorUrl(
+  project: Project | null,
+  tab?: InspectorTab,
+  replace = false,
+) {
   if (typeof window === "undefined") return;
   const url = new URL(window.location.href);
   if (project) {
@@ -207,101 +298,50 @@ function projectAccent(project: Project) {
 
 type ProjectNarrativeProps = {
   project: Project;
-  onInspect: (project: Project, tab?: InspectorTab, trigger?: HTMLElement) => void;
+  onInspect: (
+    project: Project,
+    tab?: InspectorTab,
+    trigger?: HTMLElement,
+  ) => void;
 };
 
 function ProjectNarrative({ project, onInspect }: ProjectNarrativeProps) {
   return (
-    <div className="project-content">
-      <div>
-        <p className="project-tagline">{project.tagline}</p>
-        <h3 className="project-title-heading">{project.name}</h3>
-        <p className="project-description">{project.description}</p>
-      </div>
-
-      <dl className="project-brief">
-        <div>
-          <dt>Problem</dt>
-          <dd>{project.problem}</dd>
-        </div>
-        <div>
-          <dt>Solution</dt>
-          <dd>{project.solution}</dd>
-        </div>
-        <div>
-          <dt>Architecture</dt>
-          <dd>{project.architecture}</dd>
-        </div>
-      </dl>
-
-      <div className="project-evidence">
-        <div>
-          <span className="evidence-label">Engineering evidence</span>
-          <ul>
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>
-                <Check size={14} aria-hidden="true" />
-                {highlight}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="decision-notes">
-          {project.security ? (
-            <button
-              type="button"
-              className="decision-interactive-card"
-              onClick={(e) => onInspect(project, "security", e.currentTarget)}
-            >
-              <div className="decision-card-label">
-                <span>Security decision</span>
-                <span className="chip-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p>{project.security}</p>
-            </button>
-          ) : null}
-          {project.testing ? (
-            <button
-              type="button"
-              className="decision-interactive-card"
-              onClick={(e) => onInspect(project, "testing", e.currentTarget)}
-            >
-              <div className="decision-card-label">
-                <span>Testing verification</span>
-                <span className="chip-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p>{project.testing}</p>
-            </button>
-          ) : null}
-        </div>
-      </div>
-
+    <div className="project-content compact-project-content">
+      <p className="project-tagline">{project.tagline}</p>
+      <h3 className="project-title-heading">{project.name}</h3>
+      <p className="project-description">{project.description}</p>
+      <ul className="tech-list" aria-label={`${project.name} technology stack`}>
+        {project.stack.slice(0, 4).map((technology) => (
+          <li key={technology}>{technology}</li>
+        ))}
+      </ul>
       <footer className="project-footer">
-        <div className="project-footer-actions">
-          <button
-            type="button"
-            className="inspect-system-btn"
-            onClick={(e) => onInspect(project, "overview", e.currentTarget)}
+        <button
+          type="button"
+          className="inspect-system-btn"
+          onClick={(event) =>
+            onInspect(project, "overview", event.currentTarget)
+          }
+        >
+          <span>Explore case study</span>
+          <span className="sr-only"> for {project.name}</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </button>
+        {project.repository ? (
+          <a
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-repo-link"
           >
-            <SlidersHorizontal size={14} aria-hidden="true" />
-            <span>Inspect System Evidence</span>
-            <span className="sr-only"> for {project.name}</span>
-          </button>
-
-          {project.repository ? (
-            <a href={project.repository} rel="noopener noreferrer" target="_blank" className="project-repo-link">
-              View repository <ArrowUpRight aria-hidden="true" size={15} />
-            </a>
-          ) : (
-            <span className="private-label">{project.repositoryLabel ?? "Case study project"}</span>
-          )}
-        </div>
-
-        <ul aria-label={`${project.name} technology stack`} className="tech-list">
-          {project.stack.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
+            Source <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        ) : (
+          <span className="private-label">
+            <LockKeyhole size={12} aria-hidden="true" /> Private source
+          </span>
+        )}
       </footer>
     </div>
   );
@@ -318,17 +358,11 @@ function ProjectHeader({
 }) {
   return (
     <header className="project-case-header">
-      <div className="project-kinds">
-        <span className="project-index-mobile" aria-hidden="true">
-          Project {index + 1} / {total} · {project.shortName}
-        </span>
-        {project.featured ? <span className="featured-tag">Featured project</span> : <span>Additional work</span>}
-        <span>{project.role}</span>
-      </div>
-      <div className="project-status">
-        {project.repository ? <span>Public source</span> : <span><LockKeyhole aria-hidden="true" size={12} /> Private source</span>}
-        <span>{project.status}</span>
-      </div>
+      <span>
+        CASE {String(index + 1).padStart(2, "0")} /{" "}
+        {String(total).padStart(2, "0")}
+      </span>
+      <span>{project.categories.slice(0, 2).join(" / ")}</span>
     </header>
   );
 }
@@ -340,7 +374,11 @@ type FeaturedChapterProps = {
   active: boolean;
   onEnter: (project: Project) => void;
   showMedia: boolean;
-  onInspect: (project: Project, tab?: InspectorTab, trigger?: HTMLElement) => void;
+  onInspect: (
+    project: Project,
+    tab?: InspectorTab,
+    trigger?: HTMLElement,
+  ) => void;
 };
 
 function FeaturedChapter({
@@ -359,6 +397,7 @@ function FeaturedChapter({
     <motion.article
       className={`featured-chapter ${active ? "is-active" : "is-inactive"}`}
       id={projectId(project)}
+      tabIndex={-1}
       onViewportEnter={canObserve ? () => onEnter(project) : undefined}
       viewport={{ amount: 0.38, margin: "-18% 0px -24% 0px" }}
       initial={reduceMotion || !canObserve ? false : { y: 18 }}
@@ -389,7 +428,11 @@ function SecondaryProject({
   project: Project;
   index: number;
   total: number;
-  onInspect: (project: Project, tab?: InspectorTab, trigger?: HTMLElement) => void;
+  onInspect: (
+    project: Project,
+    tab?: InspectorTab,
+    trigger?: HTMLElement,
+  ) => void;
 }) {
   return (
     <article
@@ -399,7 +442,6 @@ function SecondaryProject({
     >
       <ProjectHeader index={index} project={project} total={total} />
       <div className="secondary-project-layout">
-        <ProjectMedia compact index={index} project={project} />
         <ProjectNarrative onInspect={onInspect} project={project} />
       </div>
     </article>
@@ -411,7 +453,7 @@ export function Projects() {
     () => getCategoryFromUrl().category,
   );
   const reduceMotion = useReducedMotion();
-  const desktopStory = useMediaQuery("(min-width: 901px)");
+  const desktopStory = false;
 
   // Initial inspector state from URL
   const initialInspector = useMemo(() => {
@@ -421,15 +463,22 @@ export function Projects() {
     const requestedTab = view ?? "overview";
     return {
       project: found ?? null,
-      tab: found && projectSupportsInspectorTab(found, requestedTab)
-        ? requestedTab
-        : "overview" as InspectorTab,
+      tab:
+        found && projectSupportsInspectorTab(found, requestedTab)
+          ? requestedTab
+          : ("overview" as InspectorTab),
     };
   }, []);
 
-  const [inspectingProject, setInspectingProject] = useState<Project | null>(initialInspector.project);
-  const [activeInspectorTab, setActiveInspectorTab] = useState<InspectorTab>(initialInspector.tab);
-  const [triggerElement, setTriggerElement] = useState<HTMLElement | null>(null);
+  const [inspectingProject, setInspectingProject] = useState<Project | null>(
+    initialInspector.project,
+  );
+  const [activeInspectorTab, setActiveInspectorTab] = useState<InspectorTab>(
+    initialInspector.tab,
+  );
+  const [triggerElement, setTriggerElement] = useState<HTMLElement | null>(
+    null,
+  );
   const isHistoryPushedRef = useRef(false);
 
   useEffect(() => {
@@ -437,9 +486,12 @@ export function Projects() {
   }, []);
 
   const filteredProjects = useMemo(
-    () => activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.categories.includes(activeCategory)),
+    () =>
+      activeCategory === "All"
+        ? projects
+        : projects.filter((project) =>
+            project.categories.includes(activeCategory),
+          ),
     [activeCategory],
   );
   const featuredProjects = useMemo(
@@ -450,18 +502,28 @@ export function Projects() {
     () => filteredProjects.filter((project) => !project.featured),
     [filteredProjects],
   );
-  const [activeFeaturedName, setActiveFeaturedName] = useState(featuredProjects[0]?.name ?? "");
-  const activeFeatured = featuredProjects.find((project) => project.name === activeFeaturedName)
-    ?? featuredProjects[0];
+  const [activeFeaturedName, setActiveFeaturedName] = useState(
+    featuredProjects[0]?.name ?? "",
+  );
+  const activeFeatured =
+    featuredProjects.find((project) => project.name === activeFeaturedName) ??
+    featuredProjects[0];
   const activeFeaturedIndex = activeFeatured
-    ? featuredProjects.findIndex((project) => project.slug === activeFeatured.slug)
+    ? featuredProjects.findIndex(
+        (project) => project.slug === activeFeatured.slug,
+      )
     : -1;
-  const previousFeatured = activeFeaturedIndex >= 0
-    ? featuredProjects[(activeFeaturedIndex - 1 + featuredProjects.length) % featuredProjects.length]
-    : undefined;
-  const nextFeatured = activeFeaturedIndex >= 0
-    ? featuredProjects[(activeFeaturedIndex + 1) % featuredProjects.length]
-    : undefined;
+  const previousFeatured =
+    activeFeaturedIndex >= 0
+      ? featuredProjects[
+          (activeFeaturedIndex - 1 + featuredProjects.length) %
+            featuredProjects.length
+        ]
+      : undefined;
+  const nextFeatured =
+    activeFeaturedIndex >= 0
+      ? featuredProjects[(activeFeaturedIndex + 1) % featuredProjects.length]
+      : undefined;
 
   useEffect(() => {
     setActiveFeaturedName(featuredProjects[0]?.name ?? "");
@@ -484,7 +546,9 @@ export function Projects() {
           setInspectingProject(matched);
           const requestedTab = view ?? "overview";
           setActiveInspectorTab(
-            projectSupportsInspectorTab(matched, requestedTab) ? requestedTab : "overview",
+            projectSupportsInspectorTab(matched, requestedTab)
+              ? requestedTab
+              : "overview",
           );
         } else {
           setInspectingProject(null);
@@ -506,13 +570,21 @@ export function Projects() {
     const url = new URL(window.location.href);
     if (category === "All") url.searchParams.delete("work");
     else url.searchParams.set("work", category);
-    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    window.history.pushState(
+      null,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
 
     startTransition(() => setActiveCategory(category));
   }
 
   const openInspector = useCallback(
-    (project: Project, tab: InspectorTab = "overview", trigger?: HTMLElement) => {
+    (
+      project: Project,
+      tab: InspectorTab = "overview",
+      trigger?: HTMLElement,
+    ) => {
       setTriggerElement(trigger ?? null);
       setInspectingProject(project);
       setActiveInspectorTab(tab);
@@ -556,6 +628,7 @@ export function Projects() {
 
   function navigateToFeatured(project: Project) {
     setActiveFeaturedName(project.name);
+    document.getElementById(projectId(project))?.focus({ preventScroll: true });
     document.getElementById(projectId(project))?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
@@ -566,18 +639,29 @@ export function Projects() {
     <section
       className="section section-anchor projects-section"
       id="projects"
-      style={activeFeatured ? { "--active-project-accent": activeFeatured.accent } as CSSProperties : undefined}
+      style={
+        activeFeatured
+          ? ({
+              "--active-project-accent": activeFeatured.accent,
+            } as CSSProperties)
+          : undefined
+      }
       tabIndex={-1}
     >
       <Container>
         <SectionHeading
-          eyebrow="Selected work"
-          title="Engineering stories, not a wall of project cards."
-          description="Move through the featured systems to see the problem, architecture, security decisions, testing evidence, and honest current status behind each build."
+          number="03"
+          eyebrow="Celestial realms / Selected work"
+          title="Selected systems."
+          description="A concise introduction. The architecture, decisions and evidence are one click deeper."
         />
 
         <Reveal className="project-filter-wrap" variant="structural">
-          <div className="project-filters" aria-label="Filter projects" role="group">
+          <div
+            className="project-filters"
+            aria-label="Filter projects"
+            role="group"
+          >
             {categories.map((category) => {
               const active = activeCategory === category;
               return (
@@ -593,7 +677,9 @@ export function Projects() {
                     <ViewTransition
                       default="none"
                       name="project-filter-indicator"
-                      share={reduceMotion ? "none" : "filter-indicator-transition"}
+                      share={
+                        reduceMotion ? "none" : "filter-indicator-transition"
+                      }
                     >
                       <span className="filter-indicator" />
                     </ViewTransition>
@@ -604,12 +690,52 @@ export function Projects() {
           </div>
           <span aria-hidden="true">{filteredProjects.length} projects</span>
           <span className="sr-only" aria-atomic="true" aria-live="polite">
-            {activeCategory === "All" ? "All categories" : activeCategory}: {filteredProjects.length} projects shown.
+            {activeCategory === "All" ? "All categories" : activeCategory}:{" "}
+            {filteredProjects.length} projects shown.
           </span>
         </Reveal>
 
+        {filteredProjects.length === 0 ? (
+          <div className="project-empty" role="status">
+            <h3>No projects in this realm yet.</h3>
+            <p>Explore another discipline to see the available case studies.</p>
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => selectCategory("All")}
+            >
+              Show all projects
+            </button>
+          </div>
+        ) : null}
+        {featuredProjects.length > 1 ? (
+          <nav
+            className="realm-index"
+            aria-label="Jump to a featured case study"
+          >
+            {featuredProjects.map((project, index) => (
+              <a
+                href={`#${projectId(project)}`}
+                key={project.slug}
+                aria-current={
+                  activeFeatured?.slug === project.slug ? "location" : undefined
+                }
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToFeatured(project);
+                }}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{project.name}</strong>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        ) : null}
         {featuredProjects.length > 0 ? (
-          <div className={`featured-story ${desktopStory ? "is-desktop-story" : "is-mobile-story"}`}>
+          <div
+            className={`featured-story ${desktopStory ? "is-desktop-story" : "is-mobile-story"}`}
+          >
             {desktopStory ? (
               <div className="featured-visual-column">
                 <div className="featured-visual-sticky">
@@ -632,7 +758,10 @@ export function Projects() {
                   </AnimatePresence>
 
                   {activeFeatured && previousFeatured && nextFeatured ? (
-                    <nav className="project-sequence-nav" aria-label="Featured project navigation">
+                    <nav
+                      className="project-sequence-nav"
+                      aria-label="Featured project navigation"
+                    >
                       <button
                         aria-label={`Previous project: ${previousFeatured.name}`}
                         onClick={() => navigateToFeatured(previousFeatured)}
@@ -640,15 +769,23 @@ export function Projects() {
                       >
                         <ChevronLeft aria-hidden="true" size={16} />
                       </button>
-                      <div aria-live="polite" className="project-sequence-current">
+                      <div
+                        aria-live="polite"
+                        className="project-sequence-current"
+                      >
                         <span>
-                          {String(activeFeaturedIndex + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
+                          {String(activeFeaturedIndex + 1).padStart(2, "0")} /{" "}
+                          {String(featuredProjects.length).padStart(2, "0")}
                         </span>
                         <AnimatePresence initial={false} mode="wait">
                           <motion.strong
                             animate={{ opacity: 1, y: 0 }}
-                            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-                            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                            exit={
+                              reduceMotion ? undefined : { opacity: 0, y: -4 }
+                            }
+                            initial={
+                              reduceMotion ? false : { opacity: 0, y: 4 }
+                            }
                             key={activeFeatured.slug}
                             transition={{ duration: reduceMotion ? 0 : 0.24 }}
                           >
@@ -695,7 +832,10 @@ export function Projects() {
         ) : null}
 
         {secondaryProjects.length > 0 ? (
-          <section className="additional-projects" aria-labelledby="additional-projects-title">
+          <section
+            className="additional-projects"
+            aria-labelledby="additional-projects-title"
+          >
             <div className="additional-projects-heading">
               <span>Additional systems</span>
               <h3 id="additional-projects-title">More engineering work</h3>
@@ -726,7 +866,22 @@ export function Projects() {
         onClose={closeInspector}
         resetKey={inspectingProject?.slug ?? "closed"}
       >
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            inspectingProject ? (
+              <div className="inspector-loading" role="status">
+                <span>Opening project evidence…</span>
+                <button
+                  className="button button-secondary"
+                  type="button"
+                  onClick={closeInspector}
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : null
+          }
+        >
           <AnimatePresence>
             {inspectingProject ? (
               <EngineeringInspector
