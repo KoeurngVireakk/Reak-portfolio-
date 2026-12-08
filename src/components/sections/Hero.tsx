@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import ShinyText from "../react-bits/ShinyText";
+import { useContinuousMotion } from "../../lib/motionLifecycle";
 import { ArrowDown, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Container } from "../layout/Container";
@@ -7,12 +10,15 @@ import { HeadlineReveal } from "../motion/HeadlineReveal";
 import { CelestialButton } from "../ui/CelestialButton";
 import { HeroSpatialScene } from "../visual/HeroSpatialScene";
 
-export function Hero() {
-  const reduceMotion = useReducedMotion();
+export function Hero({ theme }: { theme: "dark" | "light" }) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { active, reducedMotion } = useContinuousMotion(heroRef, 0.08);
+  const reduceMotion = useReducedMotion() || reducedMotion;
   return (
     <section
       className="hero celestial-hero section-anchor"
       id="home"
+      ref={heroRef}
       tabIndex={-1}
     >
       <HeroSpatialScene />
@@ -24,11 +30,11 @@ export function Hero() {
           variants={staggerSlow}
         >
           <motion.p className="celestial-edition" variants={heroItemVariants}>
-            <span /> PORTFOLIO / VI <span className="edition-rule" /> THE
-            CELESTIAL ENGINEER
+            <span /> PORTFOLIO / VII <span className="edition-rule" /> THE
+            INTERACTIVE EDITORIAL
           </motion.p>
           <motion.p className="hero-overline" variants={heroItemVariants}>
-            An engineer’s mind. An explorer’s spirit.
+            <ShinyText text="An engineer’s mind. An explorer’s spirit." color={theme === "dark" ? "#f3eee0" : "#142b35"} shineColor={theme === "dark" ? "#ffffff" : "#795616"} speed={2.4} delay={12} disabled={!active} />
           </motion.p>
           <HeadlineReveal lines={["Koeurng", "Vireak."]} />
           <motion.p className="celestial-role" variants={heroItemVariants}>
