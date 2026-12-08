@@ -1,0 +1,71 @@
+/* V7 preview: restrained editorial layer; V6 structure and theme tokens retained. */
+.site[data-design="interactive-editorial"] {
+  --radius-surface: 20px;
+  --radius-control: 12px;
+}
+.site[data-design="interactive-editorial"] .site-header {
+  border-radius: 18px;
+  border-color: var(--border-soft);
+}
+.site[data-design="interactive-editorial"] .celestial-hero h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.085em;
+}
+.site[data-design="interactive-editorial"] .section-heading-copy h2,
+.site[data-design="interactive-editorial"] .project-content h3,
+.site[data-design="interactive-editorial"] .contact-panel h2 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+.site[data-design="interactive-editorial"] .celestial-hero .hero-overline .shiny-text {
+  max-width: 100%;
+}
+.site[data-design="interactive-editorial"] :is(.featured-chapter, .secondary-project, .profile-portrait, .contact-panel.celestial-contact) {
+  border-radius: 20px;
+}
+.site[data-design="interactive-editorial"] .spotlight-card.v7-project-spotlight {
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.site[data-design="interactive-editorial"] .v7-project-spotlight .spotlight-card__border {
+  background: transparent;
+}
+.site[data-design="interactive-editorial"] .v7-project-spotlight :is(.spotlight-card__light,.spotlight-card__grain,.spotlight-card__edge) {
+  border-radius: inherit;
+}
+.site[data-design="interactive-editorial"] .project-media {
+  border-radius: 14px;
+}
+.site[data-design="interactive-editorial"] .celestial-hero .button,
+.site[data-design="interactive-editorial"] .contact-panel .button {
+  border-radius: 999px;
+}
+.site[data-design="interactive-editorial"] .project-filters button {
+  border-radius: 999px;
+}
+.site[data-design="interactive-editorial"] .compact-project-content .project-description {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+@media (max-width: 600px) {
+  .site[data-design="interactive-editorial"] .celestial-hero h1 {
+    font-size: clamp(2.8rem, 14vw, 5.2rem);
+    letter-spacing: -0.075em;
+  }
+  .site[data-design="interactive-editorial"] :is(.featured-chapter,.secondary-project) {
+    border-radius: 16px;
+  }
+}
+@media (forced-colors: active) {
+  .site[data-design="interactive-editorial"] .shiny-text {
+    background: none !important;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
