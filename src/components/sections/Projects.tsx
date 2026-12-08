@@ -31,6 +31,9 @@ import {
   projectTransition,
 } from "../../lib/motion";
 import { canObserveViewport } from "../../lib/motionLifecycle";
+import SpotlightCard from "../react-bits/SpotlightCard";
+import { useMotionPreferences } from "../../lib/MotionPreferences";
+import { useDocumentVisible, useFinePointer } from "../../lib/pointer";
 import { ProjectMedia } from "../projects/ProjectMedia";
 import { type InspectorTab } from "../projects/EngineeringInspector";
 import { SectionHeading } from "../SectionHeading";
@@ -306,8 +309,12 @@ type ProjectNarrativeProps = {
 };
 
 function ProjectNarrative({ project, onInspect }: ProjectNarrativeProps) {
+  const reduced = useReducedMotion();
+  const { paused } = useMotionPreferences();
+  const visible = useDocumentVisible();
+  const finePointer = useFinePointer();
   return (
-    <div className="project-content compact-project-content">
+    <SpotlightCard className="project-content compact-project-content v7-project-spotlight" disabled={!!reduced || paused || !visible || !finePointer} spotlightColor={project.accent} intensity={0.12} spotlightSize={260} borderGlow={0.30} proximity={0} flare={false}>
       <p className="project-tagline">{project.tagline}</p>
       <h3 className="project-title-heading">{project.name}</h3>
       <p className="project-description">{project.description}</p>
@@ -343,7 +350,7 @@ function ProjectNarrative({ project, onInspect }: ProjectNarrativeProps) {
           </span>
         )}
       </footer>
-    </div>
+    </SpotlightCard>
   );
 }
 
