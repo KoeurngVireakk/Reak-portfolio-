@@ -131,7 +131,7 @@ function AppContent() {
       className="site"
       data-active-stage={activeStage.toLowerCase()}
       data-theme={theme}
-      data-design="celestial-engineer"
+      data-design="interactive-editorial"
     >
       <div className="page-atmosphere" aria-hidden="true">
         <span className="atmosphere-identity" />
@@ -157,7 +157,7 @@ function AppContent() {
       />
 
       <main id="main" tabIndex={-1}>
-        <Hero />
+        <Hero theme={theme} />
         <SectionTransition from="Identity" to="System" />
         <About />
         <SectionTransition from="System" to="Proof" />
